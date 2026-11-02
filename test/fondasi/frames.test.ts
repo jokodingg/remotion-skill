@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { qaFrames, qaPages } from "../../src/fondasi/qa/frames";
+import { qaFrames, qaPages, qaTiles } from "../../src/fondasi/qa/frames";
 import { mkLine, mkTimeline, w } from "./helpers";
 
 const t = mkTimeline(
@@ -29,4 +29,19 @@ describe("qaFrames", () => {
 describe("qaPages", () => {
   it("pages 13 frames as 6,6,1", () =>
     expect(qaPages(Array.from({ length: 13 }, (_, i) => i)).map((p) => p.length)).toEqual([6, 6, 1]));
+});
+
+describe("qaTiles", () => {
+  it("labels each frame of a page with its time and the line on screen", () => {
+    const tiles = qaTiles(t, 0);
+    expect(tiles.map((x) => x.frame)).toEqual(qaPages(qaFrames(t))[0]);
+    expect(tiles[0]).toEqual({ frame: 48, label: "t=0.80s · baris 01" });
+    // Gaps and the tail belong to the line that started last.
+    const cta = qaTiles(t, qaPages(qaFrames(t)).length - 1).at(-1)!;
+    expect(cta).toEqual({ frame: 420, label: "t=7.00s · baris 02" });
+  });
+  it("rejects a page that does not exist, naming the page count", () => {
+    const pages = qaPages(qaFrames(t)).length;
+    expect(() => qaTiles(t, pages)).toThrow(`Halaman QA ${pages} tidak ada (ada ${pages} halaman: 0–${pages - 1})`);
+  });
 });

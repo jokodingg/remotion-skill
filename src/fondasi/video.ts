@@ -8,3 +8,8 @@ export type RegisteredVideo = {
   Scenes: React.FC;
   background: "light" | "dark";
 };
+
+/** Composition length of a video: its timeline duration rounded up to whole frames. */
+export function videoDurationInFrames(timeline: Timeline): number {
+  return Math.ceil((timeline.durationMs / 1000) * timeline.fps);
+}
