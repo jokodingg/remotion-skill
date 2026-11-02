@@ -7,6 +7,8 @@ export type RegisteredVideo = {
   timeline: Timeline;
   Scenes: React.FC;
   background: "light" | "dark";
+  /** Caption Kata style: "pill" (Brand Kit default, bottom band) or "headline" (big text top-left). */
+  caption: "pill" | "headline";
 };
 
 /** Composition length of a video: its timeline duration rounded up to whole frames. */

@@ -26,6 +26,7 @@ export function renderRegistry(slugs: string[]): string {
       `    timeline: TimelineSchema.parse(timeline_${i}),`,
       `    Scenes: scenes_${i}.Scenes,`,
       `    background: (scenes_${i} as { background?: "light" | "dark" }).background ?? "light",`,
+      `    caption: (scenes_${i} as { caption?: "pill" | "headline" }).caption ?? "pill",`,
       "  },",
     ].join("\n"),
   );
