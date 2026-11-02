@@ -213,56 +213,45 @@ const PhoneScroll: React.FC<{ file: string; width: number; height: number; from:
 
 /** Container holding the content: warm paper card over the blurred footage. Caption and logo sit on it. */
 const PANEL = { x: 36, y: 150, w: 1008, h: 1336 } as const;
-const BG_FADE = 12;
+const GRID = 84;
 
-/** Per-line blurred project footage behind everything (video seconds or a still image). */
-const BG: { lineId: string; file: string; video?: number }[] = [
-  { lineId: "01", file: "trashbin.mp4", video: 3 },
-  { lineId: "02", file: "hoax-1.png" },
-  { lineId: "03", file: "trashbin.mp4", video: 12.4 },
-  { lineId: "04", file: "sawit.mp4", video: 4 },
-  { lineId: "05", file: "esp32.jpg" },
-  { lineId: "06", file: "trashbin.mp4", video: 30.5 },
-];
-
-const BlurLayer: React.FC<{ file: string; video?: number; from: number; to: number; last: boolean }> = ({ file, video, from, to, last }) => {
+/** Moving green gradient grid behind the container. */
+const GridBackdrop: React.FC = () => {
   const frame = useCurrentFrame();
-  const { fps, durationInFrames } = useVideoConfig();
-  const end = last ? durationInFrames : to + BG_FADE;
-  const opacity = interpolate(frame, [from - BG_FADE, from], [0, 1], clamp);
-  const zoom = interpolate(frame, [from, end], [1.18, 1.3], clamp);
-  const media: React.CSSProperties = { width: "100%", height: "100%", objectFit: "cover" };
+  const { palette: C } = useBrand();
+  const shift = (frame * 0.8) % GRID;
+  const hue = Math.sin(frame / 90) * 8;
   return (
-    <Sequence from={Math.max(0, from - BG_FADE)} durationInFrames={end - Math.max(0, from - BG_FADE)} layout="none">
-      <AbsoluteFill style={{ opacity }}>
-        <AbsoluteFill style={{ filter: "blur(22px) saturate(1.25)", transform: `scale(${zoom})` }}>
-          {video !== undefined ? (
-            <Video src={asset(file)} muted trimBefore={Math.round(video * fps)} objectFit="cover" style={media} />
-          ) : (
-            <Img src={asset(file)} style={media} />
-          )}
-        </AbsoluteFill>
-      </AbsoluteFill>
-    </Sequence>
+    <AbsoluteFill>
+      <AbsoluteFill
+        style={{
+          background: `linear-gradient(${160 + hue}deg, ${C.hijauTerang} 0%, ${C.lawnGreen} 45%, ${C.hijauTua} 100%)`,
+        }}
+      />
+      <AbsoluteFill
+        style={{
+          backgroundImage:
+            "linear-gradient(rgba(255,255,255,0.16) 2px, transparent 2px), linear-gradient(90deg, rgba(255,255,255,0.16) 2px, transparent 2px)",
+          backgroundSize: `${GRID}px ${GRID}px`,
+          backgroundPosition: `${shift}px ${shift}px`,
+        }}
+      />
+      {/* soft light sweeping across the grid */}
+      <AbsoluteFill
+        style={{
+          background: `radial-gradient(circle at ${50 + Math.sin(frame / 70) * 30}% ${30 + Math.cos(frame / 85) * 20}%, rgba(185,255,122,0.35) 0%, rgba(185,255,122,0) 45%)`,
+        }}
+      />
+    </AbsoluteFill>
   );
 };
 
-const FootageBackdrop: React.FC = () => {
-  const timeline = useTimeline();
-  const { fps } = useVideoConfig();
-  const { palette: C } = useBrand();
+const PanelBackdrop: React.FC = () => {
   const card = useCard();
-  const f = (ms: number) => Math.round((ms / 1000) * fps);
+  const { palette: C } = useBrand();
   return (
-    <AbsoluteFill style={{ background: C.thunder }}>
-      {BG.map((b, i) => {
-        const line = timeline.lines.find((l) => l.id === b.lineId);
-        if (!line) return null;
-        const from = i === 0 ? 0 : f(line.startMs);
-        return <BlurLayer key={b.lineId} file={b.file} video={b.video} from={from} to={f(line.startMs + line.durMs)} last={i === BG.length - 1} />;
-      })}
-      {/* darken + vignette so the paper container and Joks read clearly */}
-      <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 45%, rgba(38,35,36,0.1) 0%, rgba(38,35,36,0.5) 100%)" }} />
+    <AbsoluteFill>
+      <GridBackdrop />
       <div style={{ ...card(48), position: "absolute", left: PANEL.x, top: PANEL.y, width: PANEL.w, height: PANEL.h, background: KREM }} />
       <div
         style={{
@@ -356,7 +345,7 @@ const JoksHost: React.FC = () => {
 
   const talk =
     useTalk("01") + useTalk("02") + useTalk("03") + useTalk("04") + useTalk("05") + useTalk("06");
-  const enter = useSpringAt(4, "bouncy");
+  const enter = useSpringAt(-40, "bouncy"); // on screen at frame 0 (cover)
   const exit = useSpringAt(timeline.cta ? ctaStart : 1e9, "snappy");
   const hop = kick(frame, detail, 20) + kick(frame, meyakinkan, 24) + kick(frame, konsultasi, 24);
   const tilt = wiggle(frame, arigatoo, 7, 50);
@@ -379,26 +368,42 @@ const JoksHost: React.FC = () => {
 
 // ── lines ──────────────────────────────────────────────────────────────────
 
-/** 01 — "Begini nih testimoni…": three chat cards fan in. */
+/** 01 — "Begini nih testimoni…": cover. Product sneak peek, fully on screen from frame 0. */
 const L01: React.FC = () => {
   const frame = useCurrentFrame();
-  const { start } = useLineFrames("01");
+  const { end } = useLineFrames("01");
   const testimoni = useAtWord("01", "testimoni");
-  const dari = useAtWord("01", "dari");
+  const client = useAtWord("01", "client");
   const jokoding = useAtWord("01", "jokoding.");
-  const bump = kick(frame, jokoding, 24);
-  const drift = interpolate(frame, [start, start + 200], [0, -24], clamp);
+  const card = useCard();
+  const SETTLED = -40; // already popped at frame 0, so the first frame works as the cover
+  const push = interpolate(frame, [0, end], [1, 1.05], clamp);
   return (
-    <AbsoluteFill style={{ transform: `translateY(${drift}px)` }}>
-      <Slot x={150} y={470} at={start + 6} rotate={-6} bump={bump}>
-        <ChatCard file="chat-3.jpg" width={700} />
+    <AbsoluteFill style={{ transform: `scale(${push})`, transformOrigin: "40% 45%" }}>
+      <Slot x={80} y={440} at={SETTLED} rotate={-4 + float(frame, 1, 0.8)} bump={kick(frame, testimoni, 22)}>
+        <FootageCard file="trashbin.mp4" width={420} height={560} cuts={[[0, 3.2]]} until={end + 60} objectPosition="50% 0%" />
       </Slot>
-      <Slot x={330} y={690} at={testimoni} rotate={5} bump={bump}>
-        <ChatCard file="chat-2.jpg" width={600} />
+      <Slot x={56} y={406} at={SETTLED} rotate={-8}>
+        <Tag text="Smart trash bin" />
       </Slot>
-      <Slot x={90} y={850} at={dari} rotate={-2} bump={bump}>
-        <ChatCard file="chat-1.jpg" width={760} />
+      <Slot x={545} y={430} at={SETTLED} rotate={5 + float(frame, 2, 0.8)} bump={kick(frame, client, 22)}>
+        <PhoneScroll file="hoax-4.png" width={300} height={500} from={0} to={end} nativeW={1191} nativeH={2576} />
       </Slot>
+      <Slot x={600} y={396} at={SETTLED} rotate={6}>
+        <Tag text="Bot cek hoaks" />
+      </Slot>
+      <Slot x={90} y={1035} at={SETTLED} rotate={2 + float(frame, 3, 0.8)} bump={kick(frame, jokoding, 22)}>
+        <FootageCard file="sawit.mp4" width={380} height={214} cuts={[[0, 6]]} until={end + 60} />
+      </Slot>
+      <Slot x={66} y={1004} at={SETTLED} rotate={-5}>
+        <Tag text="Kamera IoT" />
+      </Slot>
+      <Slot x={560} y={890} at={SETTLED} rotate={-7 + float(frame, 4, 1)}>
+        <div style={{ ...card(18), width: 200, height: 200, background: "#FFFFFF", padding: 8 }}>
+          <Img src={asset("esp32.jpg")} style={{ width: "100%", height: "100%", objectFit: "cover", borderRadius: 8 }} />
+        </div>
+      </Slot>
+      <Sparks at={jokoding} cx={760} cy={700} r={120} />
     </AbsoluteFill>
   );
 };
@@ -670,7 +675,7 @@ const HoldToEnd: React.FC<{ lineId: string; children: React.ReactNode }> = ({ li
 
 export const Scenes: React.FC = () => (
   <AbsoluteFill>
-    <FootageBackdrop />
+    <PanelBackdrop />
     <LineTransition lineId="01" kind="cut">
       <L01 />
     </LineTransition>
