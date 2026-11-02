@@ -211,36 +211,77 @@ const PhoneScroll: React.FC<{ file: string; width: number; height: number; from:
   );
 };
 
-/** Plain warm paper with a faint grain and a small header line, like the reference. */
-const KremBackdrop: React.FC = () => {
-  const { palette: C } = useBrand();
+/** Container holding the content: warm paper card over the blurred footage. Caption and logo sit on it. */
+const PANEL = { x: 36, y: 236, w: 1008, h: 1250 } as const;
+const BG_FADE = 12;
+
+/** Per-line blurred project footage behind everything (video seconds or a still image). */
+const BG: { lineId: string; file: string; video?: number }[] = [
+  { lineId: "01", file: "trashbin.mp4", video: 3 },
+  { lineId: "02", file: "hoax-1.png" },
+  { lineId: "03", file: "trashbin.mp4", video: 12.4 },
+  { lineId: "04", file: "sawit.mp4", video: 4 },
+  { lineId: "05", file: "esp32.jpg" },
+  { lineId: "06", file: "trashbin.mp4", video: 30.5 },
+];
+
+const BlurLayer: React.FC<{ file: string; video?: number; from: number; to: number; last: boolean }> = ({ file, video, from, to, last }) => {
+  const frame = useCurrentFrame();
+  const { fps, durationInFrames } = useVideoConfig();
+  const end = last ? durationInFrames : to + BG_FADE;
+  const opacity = interpolate(frame, [from - BG_FADE, from], [0, 1], clamp);
+  const zoom = interpolate(frame, [from, end], [1.18, 1.3], clamp);
+  const media: React.CSSProperties = { width: "100%", height: "100%", objectFit: "cover" };
   return (
-    <AbsoluteFill style={{ background: KREM }}>
-      <svg width={1080} height={1920} style={{ position: "absolute", inset: 0, opacity: 0.09, mixBlendMode: "multiply" }}>
-        <filter id="krem-grain">
-          <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves={2} seed={7} stitchTiles="stitch" />
-          <feColorMatrix type="saturate" values="0" />
-        </filter>
-        <rect width="100%" height="100%" filter="url(#krem-grain)" />
-      </svg>
+    <Sequence from={Math.max(0, from - BG_FADE)} durationInFrames={end - Math.max(0, from - BG_FADE)} layout="none">
+      <AbsoluteFill style={{ opacity }}>
+        <AbsoluteFill style={{ filter: "blur(22px) saturate(1.25)", transform: `scale(${zoom})` }}>
+          {video !== undefined ? (
+            <Video src={asset(file)} muted trimBefore={Math.round(video * fps)} objectFit="cover" style={media} />
+          ) : (
+            <Img src={asset(file)} style={media} />
+          )}
+        </AbsoluteFill>
+      </AbsoluteFill>
+    </Sequence>
+  );
+};
+
+const FootageBackdrop: React.FC = () => {
+  const timeline = useTimeline();
+  const { fps } = useVideoConfig();
+  const { palette: C } = useBrand();
+  const card = useCard();
+  const f = (ms: number) => Math.round((ms / 1000) * fps);
+  return (
+    <AbsoluteFill style={{ background: C.thunder }}>
+      {BG.map((b, i) => {
+        const line = timeline.lines.find((l) => l.id === b.lineId);
+        if (!line) return null;
+        const from = i === 0 ? 0 : f(line.startMs);
+        return <BlurLayer key={b.lineId} file={b.file} video={b.video} from={from} to={f(line.startMs + line.durMs)} last={i === BG.length - 1} />;
+      })}
+      {/* darken + vignette so the paper container and Joks read clearly */}
+      <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 45%, rgba(38,35,36,0.1) 0%, rgba(38,35,36,0.5) 100%)" }} />
       <div
         style={{
           position: "absolute",
           left: 60,
           right: 60,
-          top: 196,
+          top: 182,
           display: "flex",
           justifyContent: "space-between",
           fontFamily: "ui-monospace, Menlo, monospace",
           fontSize: 26,
           letterSpacing: 1,
-          color: C.thunder,
-          opacity: 0.45,
+          color: KREM,
+          opacity: 0.8,
         }}
       >
         <span>// testimoni · klien jokoding</span>
         <span>2026</span>
       </div>
+      <div style={{ ...card(48), position: "absolute", left: PANEL.x, top: PANEL.y, width: PANEL.w, height: PANEL.h, background: KREM }} />
     </AbsoluteFill>
   );
 };
@@ -629,7 +670,7 @@ const HoldToEnd: React.FC<{ lineId: string; children: React.ReactNode }> = ({ li
 
 export const Scenes: React.FC = () => (
   <AbsoluteFill>
-    <KremBackdrop />
+    <FootageBackdrop />
     <LineTransition lineId="01" kind="cut">
       <L01 />
     </LineTransition>
