@@ -758,7 +758,7 @@ const L03: React.FC = () => {
           width={VID.w}
           height={VID.h}
           cuts={[
-            [bilang, 12.4],
+            [bilang, 13.7],
             [detail, 19.0],
             [jawab, 27.6],
           ]}
