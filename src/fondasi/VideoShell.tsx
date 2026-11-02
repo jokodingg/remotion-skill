@@ -21,7 +21,7 @@ import type { RegisteredVideo } from "./video";
 export const VideoShell: React.FC<{ video: RegisteredVideo; qa?: boolean }> = ({ video, qa = false }) => {
   const { fps } = useVideoConfig();
   const { palette } = useBrand();
-  const { timeline, Scenes, background, caption } = video;
+  const { timeline, Scenes, background, caption, captionBox } = video;
   const chip = getSeri(timeline.seri).chip;
   const ctaStart = Math.round(((timeline.durationMs - timeline.tailMs) / 1000) * fps);
 
@@ -29,7 +29,7 @@ export const VideoShell: React.FC<{ video: RegisteredVideo; qa?: boolean }> = ({
     <TimelineProvider timeline={timeline} qa={qa}>
       <AbsoluteFill style={{ backgroundColor: background === "dark" ? palette.thunder : palette.mintCream }}>
         <Scenes />
-        {caption === "headline" ? <HeadlineCaption background={background} /> : <Subtitle />}
+        {caption === "headline" ? <HeadlineCaption background={background} box={captionBox} /> : <Subtitle />}
         {chip ? <SeriChip text={chip} /> : null}
         <Logo variant={background === "dark" ? "light" : "color"} />
         {timeline.cta ? <CtaEnd startFrame={ctaStart} /> : null}

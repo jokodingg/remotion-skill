@@ -20,6 +20,7 @@ describe("renderRegistry", () => {
       'background: (scenes_0 as { background?: "light" | "dark" }).background ?? "light"',
     );
     expect(out).toContain('caption: (scenes_0 as { caption?: "pill" | "headline" }).caption ?? "pill"');
+    expect(out).toContain("captionBox: (scenes_0 as { captionBox?: { x: number; y: number; w: number } }).captionBox");
   });
 
   it("emits an empty list with no slugs", () => {

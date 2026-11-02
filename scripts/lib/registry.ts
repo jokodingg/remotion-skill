@@ -27,6 +27,7 @@ export function renderRegistry(slugs: string[]): string {
       `    Scenes: scenes_${i}.Scenes,`,
       `    background: (scenes_${i} as { background?: "light" | "dark" }).background ?? "light",`,
       `    caption: (scenes_${i} as { caption?: "pill" | "headline" }).caption ?? "pill",`,
+      `    captionBox: (scenes_${i} as { captionBox?: { x: number; y: number; w: number } }).captionBox,`,
       "  },",
     ].join("\n"),
   );

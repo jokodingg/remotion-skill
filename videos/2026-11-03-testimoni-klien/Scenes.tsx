@@ -60,6 +60,8 @@ import {
  */
 export const background: "light" | "dark" = "light";
 export const caption: "pill" | "headline" = "headline";
+/** Caption sits a bit lower, left of Joks (Joks stands under the logo, top right). */
+export const captionBox = { x: 60, y: 330, w: 690 };
 
 const SLUG = "2026-11-03-testimoni-klien";
 /** Warm plain paper, as in the owner's reference video (not a Brand Kit token; this ad only). */
@@ -77,13 +79,15 @@ const CHAT = {
 } as const;
 type ChatFile = keyof typeof CHAT;
 
-/** Joks: mirrored, bottom right, inside x ≤ 960 (rail) with the face above y 1500. */
-const JOKS = { left: 490, top: 1085, w: 470 } as const;
-/** Pointing pose with the hand pushed well out past the head, so the gesture reads at phone size. */
+/** Joks: mirrored, top right under the logo (y ≥ 392), beside the caption; content below y 690. */
+const JOKS = { left: 770, top: 392, w: 250 } as const;
+/** Content starts below Joks and the caption. */
+const TOP = 700;
+/** Pointing pose aimed down-left at the content below (hand pushed out past the body). */
 const NUNJUK_JAUH = {
   ...POSES.nunjuk,
-  tilt: 8,
-  rightHand: { x: 1010, y: 90, r: 42, point: true },
+  tilt: -6,
+  rightHand: { x: 930, y: 1040, r: 150, point: true },
 };
 const POSE_FRAMES = 10;
 
@@ -154,22 +158,36 @@ const Highlight: React.FC<{
 const ChatCard: React.FC<{
   file: ChatFile;
   width: number;
+  /** Show only rows y0..y1 of the screenshot (native px); highlight rects stay in native px. */
+  crop?: { y0: number; y1: number };
   highlights?: {
     at: number;
     rect: { x: number; y: number; w: number; h: number };
   }[];
-}> = ({ file, width, highlights = [] }) => {
+}> = ({ file, width, crop, highlights = [] }) => {
   const card = useCard();
   const { w, h } = CHAT[file];
   const s = (width - 14) / w;
+  const y0 = crop?.y0 ?? 0;
+  const y1 = crop?.y1 ?? h;
   return (
-    <div style={{ ...card(), width, height: h * s + 14 }}>
+    <div style={{ ...card(), width, height: (y1 - y0) * s + 14 }}>
       <Img
         src={asset(file)}
-        style={{ width: w * s, height: h * s, display: "block" }}
+        style={{
+          width: w * s,
+          height: h * s,
+          display: "block",
+          marginTop: -y0 * s,
+        }}
       />
       {highlights.map((hl, i) => (
-        <Highlight key={i} at={hl.at} scale={s} rect={hl.rect} />
+        <Highlight
+          key={i}
+          at={hl.at}
+          scale={s}
+          rect={{ ...hl.rect, y: hl.rect.y - y0 }}
+        />
       ))}
     </div>
   );
@@ -412,8 +430,8 @@ const JoksHost: React.FC = () => {
           ...base,
           rightHand: {
             ...base.rightHand,
-            x: base.rightHand.x + jab * 60,
-            y: base.rightHand.y - jab * 50,
+            x: base.rightHand.x + jab * 40,
+            y: base.rightHand.y + jab * 60,
           },
         }
       : base;
@@ -433,7 +451,7 @@ const JoksHost: React.FC = () => {
     kick(frame, konsultasi, 24);
   const tilt = wiggle(frame, arigatoo, 7, 50);
 
-  const y = (1 - enter) * 620 + exit * 760 - hop * 40 + float(frame, 2, 6);
+  const y = (1 - enter) * -260 + exit * 0 - hop * 24 + float(frame, 2, 5);
   return (
     <div
       style={{
@@ -476,7 +494,7 @@ const ProjectCard: React.FC<{ label: string; children: React.ReactNode }> = ({
   );
 };
 
-const SWIPE = { cx: 480, y: 450, w: 580, h: 640, gap: 640 } as const;
+const SWIPE = { cx: 540, y: TOP + 20, w: 560, h: 620, gap: 620 } as const;
 
 /** 01 — "Begini nih testimoni…": cover + project swipe (one card per beat, neighbours peeking). */
 const L01: React.FC = () => {
@@ -645,26 +663,26 @@ const L02: React.FC = () => {
   const bump = kick(frame, semoga, 24);
   return (
     <AbsoluteFill>
-      <Slot x={70} y={440} at={start + 4} rotate={-1} bump={bump}>
+      <Slot x={70} y={TOP} at={start + 4} rotate={-1} bump={bump}>
         <ChatCard
           file="chat-1.jpg"
           width={890}
           highlights={[{ at: sidang, rect: { x: 200, y: 175, w: 250, h: 66 } }]}
         />
       </Slot>
-      <Sparks at={semoga} cx={850} cy={470} r={50} />
-      <Slot x={90} y={900} at={besok} rotate={-3}>
+      <Sparks at={semoga} cx={880} cy={TOP + 30} r={50} />
+      <Slot x={330} y={TOP + 410} at={besok} rotate={-2}>
         <PhoneScroll
           file="hoax-1.png"
-          width={380}
-          height={570}
+          width={420}
+          height={370}
           from={besok}
           to={end}
           nativeW={1191}
           nativeH={2576}
         />
       </Slot>
-      <Slot x={60} y={862} at={besok + 6} rotate={-6}>
+      <Slot x={300} y={TOP + 380} at={besok + 6} rotate={-5}>
         <Tag text="Bot cek hoaks" />
       </Slot>
     </AbsoluteFill>
@@ -738,20 +756,21 @@ const L03: React.FC = () => {
   const meyakinkan = useAtWord("03", "meyakinkan.");
   const untungnya = useAtWord("03", "untungnya");
   const bump = kick(frame, meyakinkan, 24);
-  const VID = { x: 80, y: 960, w: 380, h: 520 };
+  const VID = { x: 330, y: TOP + 290, w: 420, h: 490 };
   return (
     <AbsoluteFill>
-      <Slot x={80} y={430} at={start + 4} bump={bump}>
+      <Slot x={80} y={TOP} at={start + 4} bump={bump}>
         <ChatCard
           file="chat-2.jpg"
-          width={820}
+          width={880}
+          crop={{ y0: 258, y1: 568 }}
           highlights={[
             { at: ditanyain, rect: { x: 40, y: 290, w: 740, h: 62 } },
             { at: untungnya, rect: { x: 40, y: 405, w: 870, h: 128 } },
           ]}
         />
       </Slot>
-      <Sparks at={meyakinkan} cx={880} cy={760} r={60} />
+      <Sparks at={meyakinkan} cx={900} cy={TOP + 200} r={60} />
       <Slot x={VID.x} y={VID.y} at={bilang} rotate={-2}>
         <FootageCard
           file="trashbin.mp4"
@@ -774,7 +793,7 @@ const L03: React.FC = () => {
           />
         </FootageCard>
       </Slot>
-      <Slot x={100} y={928} at={bilang + 6} rotate={-4}>
+      <Slot x={300} y={TOP + 258} at={bilang + 6} rotate={-4}>
         <Tag text="Smart trash bin" />
       </Slot>
     </AbsoluteFill>
@@ -793,7 +812,7 @@ const L04: React.FC = () => {
     <AbsoluteFill>
       <Slot
         x={90}
-        y={440}
+        y={TOP}
         at={start + 4}
         rotate={-1}
         bump={kick(frame, arigatoo, 26)}
@@ -807,18 +826,18 @@ const L04: React.FC = () => {
           ]}
         />
       </Slot>
-      <Sparks at={wisuda} cx={880} cy={500} r={50} />
-      <Slot x={80} y={880} at={tinggal} rotate={2}>
+      <Sparks at={wisuda} cx={900} cy={TOP + 60} r={50} />
+      <Slot x={200} y={TOP + 430} at={tinggal} rotate={2}>
         <FootageCard
           file="sawit.mp4"
-          width={560}
-          height={315}
+          width={680}
+          height={340}
           cuts={[[tinggal, 4]]}
           until={end}
           zoom={zoom}
         />
       </Slot>
-      <Slot x={60} y={850} at={tinggal + 6} rotate={-4}>
+      <Slot x={180} y={TOP + 400} at={tinggal + 6} rotate={-4}>
         <Tag text="Kamera IoT" />
       </Slot>
     </AbsoluteFill>
@@ -848,10 +867,10 @@ const L05: React.FC = () => {
     r: number;
     at: number;
   }[] = [
-    { file: "hoax-1.png", x: 110, y: 470, r: -8, at: start + 8 },
-    { file: "trashbin-poster.jpg", x: 390, y: 450, r: 5, at: kerjain },
-    { file: "esp32.jpg", x: 640, y: 500, r: -4, at: banyak },
-    { file: "sawit-poster.jpg", x: 290, y: 740, r: 3, at: loh },
+    { file: "hoax-1.png", x: 110, y: 720, r: -8, at: start + 8 },
+    { file: "trashbin-poster.jpg", x: 390, y: 700, r: 5, at: kerjain },
+    { file: "esp32.jpg", x: 640, y: 750, r: -4, at: banyak },
+    { file: "sawit-poster.jpg", x: 290, y: 990, r: 3, at: loh },
   ];
   const TILE = 124;
   const GAP = 16;
@@ -866,30 +885,30 @@ const L05: React.FC = () => {
       label: "Web",
       icons: [siReact, siNextdotjs, siLaravel],
       x: 70,
-      y: 440,
+      y: TOP,
       at: web,
     },
-    { label: "Mobile", icons: [siFlutter], x: 560, y: 440, at: mobile },
+    { label: "Mobile", icons: [siFlutter], x: 560, y: TOP, at: mobile },
     {
       label: "Aplikasi",
       icons: [siPython, siFlask, siN8n],
       x: 70,
-      y: 690,
+      y: TOP + 250,
       at: aplikasi,
     },
     {
       label: "IoT",
       icons: [siArduino, siEspressif, siRaspberrypi],
       x: 520,
-      y: 690,
+      y: TOP + 250,
       at: iot,
     },
   ];
   const extra: { icon: SimpleIcon; x: number; y: number; r: number }[] = [
-    { icon: siTensorflow, x: 90, y: 950, r: -8 },
-    { icon: siYolo, x: 270, y: 975, r: 6 },
-    { icon: siMysql, x: 450, y: 945, r: -4 },
-    { icon: siSupabase, x: 630, y: 970, r: 7 },
+    { icon: siTensorflow, x: 110, y: TOP + 520, r: -8 },
+    { icon: siYolo, x: 310, y: TOP + 545, r: 6 },
+    { icon: siMysql, x: 510, y: TOP + 515, r: -4 },
+    { icon: siSupabase, x: 710, y: TOP + 540, r: 7 },
   ];
 
   return (
@@ -972,7 +991,7 @@ const L05: React.FC = () => {
           <LogoTile icon={e.icon} size={112} />
         </Slot>
       ))}
-      <Sparks at={lagi} cx={500} cy={1010} r={260} />
+      <Sparks at={lagi} cx={500} cy={TOP + 580} r={280} />
     </AbsoluteFill>
   );
 };
@@ -997,17 +1016,17 @@ const L06: React.FC = () => {
         <AbsoluteFill>
           <Slot
             x={300}
-            y={540}
+            y={TOP + 60}
             at={start + 6}
             rotate={-4 + wiggle(frame, kelar, 6, 30)}
             bump={kick(frame, mereka, 24)}
           >
             <GradCap width={460} />
           </Slot>
-          <Sparks at={mereka} cx={530} cy={700} r={200} />
+          <Sparks at={mereka} cx={530} cy={TOP + 220} r={200} />
         </AbsoluteFill>
       </SceneExit>
-      <Slot x={110} y={540} at={langsung}>
+      <Slot x={130} y={TOP + 40} at={langsung}>
         <div
           style={{
             ...card(44),
@@ -1037,7 +1056,7 @@ const L06: React.FC = () => {
           </div>
         </div>
       </Slot>
-      <Slot x={700} y={470} at={gratis} rotate={12}>
+      <Slot x={690} y={TOP - 10} at={gratis} rotate={10}>
         <div
           style={{
             ...card(999),
@@ -1052,8 +1071,8 @@ const L06: React.FC = () => {
           GRATIS!
         </div>
       </Slot>
-      <Sparks at={gratis} cx={520} cy={690} r={260} />
-      <Slot x={360} y={880} at={klik}>
+      <Sparks at={gratis} cx={540} cy={TOP + 190} r={260} />
+      <Slot x={455} y={TOP + 380} at={klik}>
         <svg
           width={170}
           height={210}

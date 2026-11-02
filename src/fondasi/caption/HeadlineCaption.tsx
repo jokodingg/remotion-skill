@@ -19,9 +19,13 @@ const INACTIVE_OPACITY = 0.22;
  * Caption Kata as a headline at the top left, for videos whose bottom area holds
  * a mascot or footage. Same chunks and timing as `Subtitle`; words rise in as they
  * are spoken, unspoken words stay faint, Kata Kunci get a Kuning marker, and
- * "jokoding" is green. Picked per video with `export const caption = "headline"`.
+ * "jokoding" is green. Picked per video with `export const caption = "headline"`;
+ * a video may move it with `export const captionBox = { x, y, w }`.
  */
-export const HeadlineCaption: React.FC<{ background: "light" | "dark" }> = ({ background }) => {
+export const HeadlineCaption: React.FC<{ background: "light" | "dark"; box?: { x: number; y: number; w: number } }> = ({
+  background,
+  box = HEADLINE_CAPTION_BOX,
+}) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const timeline = useTimeline();
@@ -41,9 +45,9 @@ export const HeadlineCaption: React.FC<{ background: "light" | "dark" }> = ({ ba
     <div
       style={{
         position: "absolute",
-        left: HEADLINE_CAPTION_BOX.x,
-        top: HEADLINE_CAPTION_BOX.y,
-        width: HEADLINE_CAPTION_BOX.w,
+        left: box.x,
+        top: box.y,
+        width: box.w,
         fontFamily: poppins,
         fontWeight: 800,
         fontSize,

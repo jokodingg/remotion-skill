@@ -13,6 +13,7 @@ export const VIDEOS: RegisteredVideo[] = [
     Scenes: scenes_0.Scenes,
     background: (scenes_0 as { background?: "light" | "dark" }).background ?? "light",
     caption: (scenes_0 as { caption?: "pill" | "headline" }).caption ?? "pill",
+    captionBox: (scenes_0 as { captionBox?: { x: number; y: number; w: number } }).captionBox,
   },
   {
     slug: "2026-11-03-testimoni-klien",
@@ -20,5 +21,6 @@ export const VIDEOS: RegisteredVideo[] = [
     Scenes: scenes_1.Scenes,
     background: (scenes_1 as { background?: "light" | "dark" }).background ?? "light",
     caption: (scenes_1 as { caption?: "pill" | "headline" }).caption ?? "pill",
+    captionBox: (scenes_1 as { captionBox?: { x: number; y: number; w: number } }).captionBox,
   },
 ];
