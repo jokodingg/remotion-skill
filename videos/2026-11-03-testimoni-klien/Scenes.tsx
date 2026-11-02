@@ -60,8 +60,8 @@ import {
  */
 export const background: "light" | "dark" = "light";
 export const caption: "pill" | "headline" = "headline";
-/** Caption sits a bit lower, left of Joks (Joks stands under the logo, top right). */
-export const captionBox = { x: 60, y: 330, w: 690 };
+/** Caption sits low, just above the content, left of Joks. */
+export const captionBox = { x: 60, y: 520, w: 610 };
 
 const SLUG = "2026-11-03-testimoni-klien";
 /** Warm plain paper, as in the owner's reference video (not a Brand Kit token; this ad only). */
@@ -79,15 +79,15 @@ const CHAT = {
 } as const;
 type ChatFile = keyof typeof CHAT;
 
-/** Joks: mirrored, top right under the logo (y ≥ 392), beside the caption; content below y 690. */
-const JOKS = { left: 770, top: 392, w: 250 } as const;
+/** Joks: mirrored, top right under the logo, beside the caption; may overlap the top of the content. */
+const JOKS = { left: 715, top: 420, w: 330 } as const;
 /** Content starts below Joks and the caption. */
-const TOP = 700;
-/** Pointing pose aimed down-left at the content below (hand pushed out past the body). */
+const TOP = 720;
+/** Pointing pose aimed left at the caption (mirrored), clear of the content text below. */
 const NUNJUK_JAUH = {
   ...POSES.nunjuk,
-  tilt: -6,
-  rightHand: { x: 930, y: 1040, r: 150, point: true },
+  tilt: 4,
+  rightHand: { x: 985, y: 560, r: 90, point: true },
 };
 const POSE_FRAMES = 10;
 
@@ -430,8 +430,7 @@ const JoksHost: React.FC = () => {
           ...base,
           rightHand: {
             ...base.rightHand,
-            x: base.rightHand.x + jab * 40,
-            y: base.rightHand.y + jab * 60,
+            x: base.rightHand.x + jab * 50, y: base.rightHand.y,
           },
         }
       : base;
@@ -1056,7 +1055,7 @@ const L06: React.FC = () => {
           </div>
         </div>
       </Slot>
-      <Slot x={690} y={TOP - 10} at={gratis} rotate={10}>
+      <Slot x={90} y={TOP - 14} at={gratis} rotate={-10}>
         <div
           style={{
             ...card(999),
