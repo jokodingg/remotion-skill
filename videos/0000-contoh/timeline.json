@@ -1,0 +1,188 @@
+{
+  "slug": "0000-contoh",
+  "seri": "joki-cepat",
+  "title": "Deadline besok, progres 0%?",
+  "cta": true,
+  "fps": 60,
+  "durationMs": 11831,
+  "tailMs": 2500,
+  "voOffsetMs": 0,
+  "vo": {
+    "mode": "perLine",
+    "files": [
+      {
+        "lineId": "01",
+        "src": "videos/0000-contoh/vo/01.mp3",
+        "startMs": 0
+      },
+      {
+        "lineId": "02",
+        "src": "videos/0000-contoh/vo/02.mp3",
+        "startMs": 3512
+      },
+      {
+        "lineId": "03",
+        "src": "videos/0000-contoh/vo/03.mp3",
+        "startMs": 6623
+      }
+    ]
+  },
+  "lines": [
+    {
+      "id": "01",
+      "speaker": "narator",
+      "tag": "panicked",
+      "startMs": 0,
+      "durMs": 3512,
+      "words": [
+        {
+          "text": "deadline",
+          "startMs": 0,
+          "endMs": 380,
+          "keyword": true,
+          "inserted": false
+        },
+        {
+          "text": "besok,",
+          "startMs": 380,
+          "endMs": 1020,
+          "keyword": false,
+          "inserted": false
+        },
+        {
+          "text": "progres",
+          "startMs": 1380,
+          "endMs": 1700,
+          "keyword": false,
+          "inserted": false
+        },
+        {
+          "text": "masih",
+          "startMs": 1700,
+          "endMs": 2180,
+          "keyword": false,
+          "inserted": false
+        },
+        {
+          "text": "0%?",
+          "startMs": 2180,
+          "endMs": 2780,
+          "keyword": true,
+          "inserted": false
+        }
+      ],
+      "pauses": [
+        {
+          "atMs": 1020,
+          "durMs": 360
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "speaker": "joks",
+      "tag": "calm",
+      "startMs": 3512,
+      "durMs": 3111,
+      "words": [
+        {
+          "text": "Tenang.",
+          "startMs": 3512,
+          "endMs": 3872,
+          "keyword": false,
+          "inserted": false
+        },
+        {
+          "text": "Konsultasi",
+          "startMs": 4172,
+          "endMs": 4932,
+          "keyword": false,
+          "inserted": false
+        },
+        {
+          "text": "dulu",
+          "startMs": 4932,
+          "endMs": 5232,
+          "keyword": false,
+          "inserted": false
+        },
+        {
+          "text": "ke",
+          "startMs": 5232,
+          "endMs": 5472,
+          "keyword": false,
+          "inserted": false
+        },
+        {
+          "text": "jokoding.",
+          "startMs": 5472,
+          "endMs": 5952,
+          "keyword": true,
+          "inserted": false
+        }
+      ],
+      "pauses": []
+    },
+    {
+      "id": "03",
+      "speaker": "joks",
+      "tag": "excited",
+      "startMs": 6623,
+      "durMs": 2708,
+      "words": [
+        {
+          "text": "Chat",
+          "startMs": 6623,
+          "endMs": 6843,
+          "keyword": false,
+          "inserted": false
+        },
+        {
+          "text": "aja",
+          "startMs": 6843,
+          "endMs": 7183,
+          "keyword": false,
+          "inserted": false
+        },
+        {
+          "text": "lewat",
+          "startMs": 7183,
+          "endMs": 7603,
+          "keyword": false,
+          "inserted": false
+        },
+        {
+          "text": "WhatsApp,",
+          "startMs": 7603,
+          "endMs": 8143,
+          "keyword": true,
+          "inserted": false
+        },
+        {
+          "text": "link",
+          "startMs": 8383,
+          "endMs": 8763,
+          "keyword": false,
+          "inserted": false
+        },
+        {
+          "text": "di",
+          "startMs": 8763,
+          "endMs": 8963,
+          "keyword": false,
+          "inserted": false
+        },
+        {
+          "text": "bio!",
+          "startMs": 8963,
+          "endMs": 9163,
+          "keyword": false,
+          "inserted": false
+        }
+      ],
+      "pauses": []
+    }
+  ],
+  "music": null,
+  "diffs": []
+}

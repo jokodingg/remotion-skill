@@ -1,0 +1,78 @@
+{
+  "slug": "2026-11-03-testimoni-klien",
+  "seri": "joki-cepat",
+  "voice": null,
+  "title": "Testimoni Klien",
+  "cta": false,
+  "music": {
+    "mood": "warm, upbeat, friendly",
+    "bpm": 105,
+    "prompt": "Warm upbeat lo-fi pop with light plucked guitar, soft claps and a bouncy bassline, friendly and optimistic mood for a short testimonial ad, steady 105 bpm, instrumental, no vocals"
+  },
+  "lines": [
+    {
+      "id": "01",
+      "speaker": "joks",
+      "tag": "excited",
+      "spoken": "Begini nih testimoni dari client yang udah order di jokoding.",
+      "keywords": [
+        "testimoni"
+      ],
+      "visual": "Gaya referensi igexport: Joks besar kanan bawah (terpotong tepi), Ekspresi halo melambai. Caption Kata sebagai judul kiri atas. Kartu-kartu chat bertumpuk masuk di tengah. Latar Mint Cream."
+    },
+    {
+      "id": "02",
+      "speaker": "joks",
+      "tag": "casual",
+      "spoken": "Katanya, besok aku sidang kak, thanks ya udah bantu tugas akhirnya. [warmly] Semoga lancar ya!",
+      "keywords": [
+        "sidang"
+      ],
+      "visual": "Kartu SS 1 (WhatsApp Image 2026-11-03 at 00.33.34.jpeg, 'besok aku sidang') di atas; di bawahnya kartu ponsel berisi screenshot bot hoax-checker (IMG_4878/4889/4890/4879) yang di-scroll, label kecil 'proyek klien jokoding'. Joks nunjuk ke chat."
+    },
+    {
+      "id": "03",
+      "speaker": "joks",
+      "tag": "curious",
+      "spoken": "Ada juga nih yang bilang kalo pas sidang ditanyain detail banget, [excited] untungnya bisa jawab dan meyakinkan.",
+      "keywords": [
+        "detail",
+        "meyakinkan"
+      ],
+      "visual": "Kartu SS 2 ('ditanyain bget... untungnyaa aku bisa jawab') di atas, kalimat kunci disorot Glow; footage smart-trashbin.mp4 (scan brokoli lalu flap) + foto ESP32 IMG_4893. Joks kaget saat 'detail', lalu jempol saat 'meyakinkan'."
+    },
+    {
+      "id": "04",
+      "speaker": "joks",
+      "tag": "happy",
+      "spoken": "Sekarang tinggal nunggu wisuda. [laughs] Arigatoo gozaimas katanya.",
+      "keywords": [
+        "wisuda"
+      ],
+      "visual": "Kartu SS 3 ('tinggal nunggu wisudaaa', 'Arigatoo gozaimas') di atas; footage WhatsApp Video 2026-07-01 at 14.02.25.mp4 (alat berkamera dan foto sawit, horizontal) di bawah. Joks senang."
+    },
+    {
+      "id": "05",
+      "speaker": "joks",
+      "tag": "excited",
+      "spoken": "Project yang kita kerjain juga udah banyak loh, ada web, mobile, aplikasi, IoT, dan masih banyak lagi!",
+      "keywords": [
+        "web",
+        "mobile",
+        "iot"
+      ],
+      "visual": "Latar gelap (Layar). Chip Web / Mobile / Aplikasi / IoT / + banyak lagi muncul satu per satu tepat saat katanya diucapkan (useAtWord). Joks nunjuk ke chip."
+    },
+    {
+      "id": "06",
+      "speaker": "joks",
+      "tag": "excited",
+      "spoken": "Mau tugas akhirmu kelar kaya mereka? Langsung klik link di bawah ini buat konsultasi gratis ya!",
+      "keywords": [
+        "konsultasi",
+        "gratis"
+      ],
+      "visual": "Latar Lawn Green penuh seperti penutup referensi. Panah/tombol 'Konsultasi gratis' menunjuk ke bawah (ke link). Joks jempol lalu nunjuk ke bawah. CtaEnd di tail."
+    }
+  ]
+}

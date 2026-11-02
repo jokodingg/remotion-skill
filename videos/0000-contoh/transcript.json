@@ -1,0 +1,107 @@
+{
+  "01.wav": {
+    "hash": "d6c63e78a7e5f0680bd9b44069abcb6d5209ae55c7d353a5e3c57bf7320dcc36",
+    "words": [
+      {
+        "text": "deadline",
+        "startMs": 0,
+        "endMs": 380
+      },
+      {
+        "text": "besok,",
+        "startMs": 380,
+        "endMs": 1020
+      },
+      {
+        "text": "progress",
+        "startMs": 1380,
+        "endMs": 1700
+      },
+      {
+        "text": "masih",
+        "startMs": 1700,
+        "endMs": 2180
+      },
+      {
+        "text": "0",
+        "startMs": 2180,
+        "endMs": 2480
+      },
+      {
+        "text": "%",
+        "startMs": 2480,
+        "endMs": 2780
+      }
+    ]
+  },
+  "02.wav": {
+    "hash": "3ec1845c85f16d7b51e292fba2ad261b0361d03eca34592a36240c272fa7edc9",
+    "words": [
+      {
+        "text": "Tenang,",
+        "startMs": 0,
+        "endMs": 360
+      },
+      {
+        "text": "konsultasi",
+        "startMs": 660,
+        "endMs": 1420
+      },
+      {
+        "text": "dulu",
+        "startMs": 1420,
+        "endMs": 1720
+      },
+      {
+        "text": "ke",
+        "startMs": 1720,
+        "endMs": 1960
+      },
+      {
+        "text": "jokoding",
+        "startMs": 1960,
+        "endMs": 2440
+      }
+    ]
+  },
+  "03.wav": {
+    "hash": "e1cdc8a788a51efe0877bbc5b052d7882a3e909c1cda93f1fecdb2a7e3f0c4f1",
+    "words": [
+      {
+        "text": "chat",
+        "startMs": 0,
+        "endMs": 220
+      },
+      {
+        "text": "aja",
+        "startMs": 220,
+        "endMs": 560
+      },
+      {
+        "text": "lewat",
+        "startMs": 560,
+        "endMs": 980
+      },
+      {
+        "text": "whatsapp,",
+        "startMs": 980,
+        "endMs": 1520
+      },
+      {
+        "text": "link",
+        "startMs": 1760,
+        "endMs": 2140
+      },
+      {
+        "text": "di",
+        "startMs": 2140,
+        "endMs": 2340
+      },
+      {
+        "text": "bio",
+        "startMs": 2340,
+        "endMs": 2540
+      }
+    ]
+  }
+}
