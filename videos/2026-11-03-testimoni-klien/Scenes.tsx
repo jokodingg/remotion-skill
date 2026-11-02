@@ -430,7 +430,8 @@ const JoksHost: React.FC = () => {
           ...base,
           rightHand: {
             ...base.rightHand,
-            x: base.rightHand.x + jab * 50, y: base.rightHand.y,
+            x: base.rightHand.x + jab * 50,
+            y: base.rightHand.y,
           },
         }
       : base;
@@ -527,9 +528,9 @@ const L01: React.FC = () => {
         <Video
           src={asset("trashbin.mp4")}
           muted
-          trimBefore={Math.round(3.2 * fps)}
+          trimBefore={Math.round(13.9 * fps)}
           objectFit="cover"
-          style={{ ...media, objectPosition: "50% 0%" }}
+          style={{ ...media, objectPosition: "50% 45%" }}
         />
       ),
     },
@@ -861,15 +862,44 @@ const L05: React.FC = () => {
 
   const thumbs: {
     file: string;
+    label: string;
     x: number;
     y: number;
     r: number;
     at: number;
   }[] = [
-    { file: "hoax-1.png", x: 110, y: 720, r: -8, at: start + 8 },
-    { file: "trashbin-poster.jpg", x: 390, y: 700, r: 5, at: kerjain },
-    { file: "esp32.jpg", x: 640, y: 750, r: -4, at: banyak },
-    { file: "sawit-poster.jpg", x: 290, y: 990, r: 3, at: loh },
+    {
+      file: "hoax-1.png",
+      label: "Bot cek hoaks",
+      x: 80,
+      y: TOP + 70,
+      r: -1.5,
+      at: start + 8,
+    },
+    {
+      file: "trashbin-poster.jpg",
+      label: "Smart trash bin",
+      x: 520,
+      y: TOP + 110,
+      r: 1.5,
+      at: kerjain,
+    },
+    {
+      file: "esp32.jpg",
+      label: "Rangkaian ESP32",
+      x: 80,
+      y: TOP + 430,
+      r: 1.5,
+      at: banyak,
+    },
+    {
+      file: "sawit-poster.jpg",
+      label: "Kamera IoT",
+      x: 520,
+      y: TOP + 430,
+      r: -1.5,
+      at: loh,
+    },
   ];
   const TILE = 124;
   const GAP = 16;
@@ -920,28 +950,33 @@ const L05: React.FC = () => {
               x={th.x}
               y={th.y}
               at={th.at}
-              rotate={th.r + float(frame, th.x, 1.5)}
+              rotate={th.r + float(frame, th.x, 0.6)}
               bump={kick(frame, banyak, 22)}
             >
-              <div
-                style={{
-                  ...card(18),
-                  width: 300,
-                  height: 300,
-                  background: "#FFFFFF",
-                  padding: 10,
-                }}
-              >
-                <Img
-                  src={asset(th.file)}
+              <div style={{ position: "relative" }}>
+                <div
                   style={{
-                    width: "100%",
-                    height: "100%",
-                    objectFit: "cover",
-                    objectPosition: "50% 20%",
-                    borderRadius: 8,
+                    ...card(28),
+                    width: 400,
+                    height: 300,
+                    background: "#FFFFFF",
+                    padding: 8,
                   }}
-                />
+                >
+                  <Img
+                    src={asset(th.file)}
+                    style={{
+                      width: "100%",
+                      height: "100%",
+                      objectFit: "cover",
+                      objectPosition: "50% 30%",
+                      borderRadius: 20,
+                    }}
+                  />
+                </div>
+                <div style={{ position: "absolute", left: 20, top: -28 }}>
+                  <Tag text={th.label} />
+                </div>
               </div>
             </Slot>
           ))}
