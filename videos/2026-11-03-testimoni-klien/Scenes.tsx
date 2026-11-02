@@ -1,7 +1,7 @@
 import React from "react";
 import { AbsoluteFill, Img, interpolate, Sequence, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { Video } from "@remotion/media";
-import { Backdrop, blinkAt, BORDER, clamp, float, kick, Sparks, useLineFrames, useSpringAt, wiggle } from "../../src/archetypes/parts";
+import { blinkAt, BORDER, clamp, float, kick, Sparks, useLineFrames, useSpringAt, wiggle } from "../../src/archetypes/parts";
 import { useBrand } from "../../src/fondasi/brand/BrandProvider";
 import { poppins } from "../../src/fondasi/brand/fonts";
 import type { JoksExpression } from "../../src/fondasi/expression";
@@ -11,11 +11,25 @@ import { LineTransition } from "../../src/fondasi/motion/transitions";
 import { useAtWord, useTalk, useTimeline } from "../../src/fondasi/timeline/TimelineProvider";
 import { Joks } from "../../src/library/joks/Joks";
 import { lerpPose, POSES } from "../../src/library/joks/poses";
-import { CodeWindow } from "../../src/library/props/CodeWindow";
 import { GradCap } from "../../src/library/props/GradCap";
-import { Laptop } from "../../src/library/props/Laptop";
-import { Phone } from "../../src/library/props/Phone";
 import { STYLE } from "../../src/library/style";
+import {
+  siArduino,
+  siEspressif,
+  siFlask,
+  siFlutter,
+  siLaravel,
+  siMysql,
+  siN8n,
+  siNextdotjs,
+  siPython,
+  siRaspberrypi,
+  siReact,
+  siSupabase,
+  siTensorflow,
+  siYolo,
+  type SimpleIcon,
+} from "simple-icons";
 
 /**
  * Iklan testimoni klien. Gaya maskot-penunjuk: Joks besar di kanan bawah
@@ -26,6 +40,8 @@ export const background: "light" | "dark" = "light";
 export const caption: "pill" | "headline" = "headline";
 
 const SLUG = "2026-11-03-testimoni-klien";
+/** Warm plain paper, as in the owner's reference video (not a Brand Kit token; this ad only). */
+const KREM = "#EFEBE3";
 const asset = (file: string) => staticFile(`videos/${SLUG}/assets/${file}`);
 
 /** Native pixel sizes of the screenshots, so highlight boxes can use image coordinates. */
@@ -191,6 +207,62 @@ const PhoneScroll: React.FC<{ file: string; width: number; height: number; from:
       <div style={{ width: inner, height: height - BORDER * 2 - 16, overflow: "hidden", borderRadius: 30 }}>
         <Img src={asset(file)} style={{ width: inner, height: imgH, transform: `translateY(${y}px)` }} />
       </div>
+    </div>
+  );
+};
+
+/** Plain warm paper with a faint grain and a small header line, like the reference. */
+const KremBackdrop: React.FC = () => {
+  const { palette: C } = useBrand();
+  return (
+    <AbsoluteFill style={{ background: KREM }}>
+      <svg width={1080} height={1920} style={{ position: "absolute", inset: 0, opacity: 0.09, mixBlendMode: "multiply" }}>
+        <filter id="krem-grain">
+          <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves={2} seed={7} stitchTiles="stitch" />
+          <feColorMatrix type="saturate" values="0" />
+        </filter>
+        <rect width="100%" height="100%" filter="url(#krem-grain)" />
+      </svg>
+      <div
+        style={{
+          position: "absolute",
+          left: 60,
+          right: 60,
+          top: 196,
+          display: "flex",
+          justifyContent: "space-between",
+          fontFamily: "ui-monospace, Menlo, monospace",
+          fontSize: 26,
+          letterSpacing: 1,
+          color: C.thunder,
+          opacity: 0.45,
+        }}
+      >
+        <span>// testimoni · klien jokoding</span>
+        <span>2026</span>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+/** Brand logo from Simple Icons in its own colour, on a white sticker tile. */
+const LogoTile: React.FC<{ icon: SimpleIcon; size?: number }> = ({ icon, size = 124 }) => {
+  const card = useCard();
+  return (
+    <div
+      style={{
+        ...card(28),
+        width: size,
+        height: size,
+        background: "#FFFFFF",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+      }}
+    >
+      <svg viewBox="0 0 24 24" width={size * 0.56} height={size * 0.56} role="img" aria-label={icon.title}>
+        <path d={icon.path} fill={`#${icon.hex}`} />
+      </svg>
     </div>
   );
 };
@@ -387,7 +459,7 @@ const L04: React.FC = () => {
   );
 };
 
-/** 05 — "Project… udah banyak loh, ada web, mobile, aplikasi, IoT, dan masih banyak lagi!" */
+/** 05 — "Project… udah banyak loh, ada web, mobile, aplikasi, IoT, dan masih banyak lagi!" — tech stack logos. */
 const L05: React.FC = () => {
   const frame = useCurrentFrame();
   const { palette: C } = useBrand();
@@ -401,89 +473,73 @@ const L05: React.FC = () => {
   const aplikasi = useAtWord("05", "aplikasi,");
   const iot = useAtWord("05", "IoT,");
   const masih = useAtWord("05", "masih");
-  const panelIn = useSpringAt(start, "snappy");
+  const lagi = useAtWord("05", "lagi!");
 
   const thumbs: { file: string; x: number; y: number; r: number; at: number }[] = [
-    { file: "hoax-1.png", x: 120, y: 500, r: -8, at: start + 8 },
-    { file: "trashbin-poster.jpg", x: 380, y: 470, r: 5, at: kerjain },
-    { file: "esp32.jpg", x: 620, y: 520, r: -4, at: banyak },
-    { file: "sawit-poster.jpg", x: 300, y: 760, r: 3, at: loh },
+    { file: "hoax-1.png", x: 110, y: 470, r: -8, at: start + 8 },
+    { file: "trashbin-poster.jpg", x: 390, y: 450, r: 5, at: kerjain },
+    { file: "esp32.jpg", x: 640, y: 500, r: -4, at: banyak },
+    { file: "sawit-poster.jpg", x: 290, y: 740, r: 3, at: loh },
   ];
-  const chips: { label: string; icon: React.ReactNode; x: number; y: number; at: number }[] = [
-    { label: "Web", icon: <CodeWindow lines={3} width={110} />, x: 100, y: 500, at: web },
-    { label: "Mobile", icon: <Phone width={56} />, x: 530, y: 500, at: mobile },
-    { label: "Aplikasi", icon: <Laptop side="front" width={104} />, x: 100, y: 700, at: aplikasi },
-    {
-      label: "IoT",
-      icon: <Img src={asset("esp32.jpg")} style={{ width: 96, height: 96, objectFit: "cover", borderRadius: 999, border: `5px solid ${C.thunder}` }} />,
-      x: 530,
-      y: 700,
-      at: iot,
-    },
+  const TILE = 124;
+  const GAP = 16;
+  const groups: { label: string; icons: SimpleIcon[]; x: number; y: number; at: number }[] = [
+    { label: "Web", icons: [siReact, siNextdotjs, siLaravel], x: 70, y: 440, at: web },
+    { label: "Mobile", icons: [siFlutter], x: 560, y: 440, at: mobile },
+    { label: "Aplikasi", icons: [siPython, siFlask, siN8n], x: 70, y: 690, at: aplikasi },
+    { label: "IoT", icons: [siArduino, siEspressif, siRaspberrypi], x: 520, y: 690, at: iot },
+  ];
+  const extra: { icon: SimpleIcon; x: number; y: number; r: number }[] = [
+    { icon: siTensorflow, x: 90, y: 950, r: -8 },
+    { icon: siYolo, x: 270, y: 975, r: 6 },
+    { icon: siMysql, x: 450, y: 945, r: -4 },
+    { icon: siSupabase, x: 630, y: 970, r: 7 },
   ];
 
   return (
     <AbsoluteFill>
-      <div
-        style={{
-          ...card(40),
-          position: "absolute",
-          left: 60,
-          top: 430,
-          width: 900,
-          height: 720,
-          background: C.layar,
-          opacity: Math.min(1, panelIn),
-          transform: `scale(${0.92 + 0.08 * Math.min(1, panelIn)})`,
-        }}
-      />
-      <SceneExit at={web - 6} kind="scale-down">
+      <SceneExit at={web - 8} kind="scale-down">
         <AbsoluteFill>
           {thumbs.map((th) => (
             <Slot key={th.file} x={th.x} y={th.y} at={th.at} rotate={th.r + float(frame, th.x, 1.5)} bump={kick(frame, banyak, 22)}>
-              <div style={{ ...card(18), width: 300, height: 300, background: C.mintCream, padding: 10 }}>
+              <div style={{ ...card(18), width: 300, height: 300, background: "#FFFFFF", padding: 10 }}>
                 <Img src={asset(th.file)} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 20%", borderRadius: 8 }} />
               </div>
             </Slot>
           ))}
         </AbsoluteFill>
       </SceneExit>
-      {chips.map((c) => (
-        <Slot key={c.label} x={c.x} y={c.y} at={c.at} bump={kick(frame, c.at, 20)}>
-          <div
-            style={{
-              ...card(30),
-              width: 410,
-              height: 160,
-              background: C.mintCream,
-              display: "flex",
-              alignItems: "center",
-              gap: 22,
-              padding: "0 26px",
-            }}
-          >
-            <div style={{ width: 104, display: "flex", justifyContent: "center" }}>{c.icon}</div>
-            <div style={{ fontFamily: poppins, fontWeight: 800, fontSize: 50, color: C.thunder }}>{c.label}</div>
-          </div>
+      {groups.map((g) => (
+        <React.Fragment key={g.label}>
+          <Slot x={g.x} y={g.y} at={g.at} rotate={-2}>
+            <div
+              style={{
+                display: "inline-block",
+                padding: "6px 22px",
+                borderRadius: 999,
+                background: C.thunder,
+                color: KREM,
+                fontFamily: poppins,
+                fontWeight: 800,
+                fontSize: 38,
+              }}
+            >
+              {g.label}
+            </div>
+          </Slot>
+          {g.icons.map((icon, i) => (
+            <Slot key={icon.slug} x={g.x + i * (TILE + GAP)} y={g.y + 74} at={g.at + 3 + i * 4} bump={kick(frame, g.at + 3 + i * 4, 18)}>
+              <LogoTile icon={icon} size={TILE} />
+            </Slot>
+          ))}
+        </React.Fragment>
+      ))}
+      {extra.map((e, i) => (
+        <Slot key={e.icon.slug} x={e.x} y={e.y} at={masih + i * 5} rotate={e.r + float(frame, i * 3, 2)} bump={kick(frame, lagi, 22)}>
+          <LogoTile icon={e.icon} size={112} />
         </Slot>
       ))}
-      <Slot x={230} y={920} at={masih} bump={kick(frame, masih + 30, 22)}>
-        <div
-          style={{
-            ...card(999),
-            background: C.glow,
-            padding: "22px 44px",
-            fontFamily: poppins,
-            fontWeight: 800,
-            fontSize: 56,
-            color: C.thunder,
-            whiteSpace: "nowrap",
-          }}
-        >
-          + banyak lagi
-        </div>
-      </Slot>
-      <Sparks at={masih + 30} cx={520} cy={985} r={150} />
+      <Sparks at={lagi} cx={500} cy={1010} r={260} />
     </AbsoluteFill>
   );
 };
@@ -573,7 +629,7 @@ const HoldToEnd: React.FC<{ lineId: string; children: React.ReactNode }> = ({ li
 
 export const Scenes: React.FC = () => (
   <AbsoluteFill>
-    <Backdrop />
+    <KremBackdrop />
     <LineTransition lineId="01" kind="cut">
       <L01 />
     </LineTransition>
