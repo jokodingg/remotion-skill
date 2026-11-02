@@ -212,7 +212,7 @@ const PhoneScroll: React.FC<{ file: string; width: number; height: number; from:
 };
 
 /** Container holding the content: warm paper card over the blurred footage. Caption and logo sit on it. */
-const PANEL = { x: 36, y: 236, w: 1008, h: 1250 } as const;
+const PANEL = { x: 36, y: 150, w: 1008, h: 1336 } as const;
 const BG_FADE = 12;
 
 /** Per-line blurred project footage behind everything (video seconds or a still image). */
@@ -263,25 +263,25 @@ const FootageBackdrop: React.FC = () => {
       })}
       {/* darken + vignette so the paper container and Joks read clearly */}
       <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 45%, rgba(38,35,36,0.1) 0%, rgba(38,35,36,0.5) 100%)" }} />
+      <div style={{ ...card(48), position: "absolute", left: PANEL.x, top: PANEL.y, width: PANEL.w, height: PANEL.h, background: KREM }} />
       <div
         style={{
           position: "absolute",
-          left: 60,
-          right: 60,
-          top: 182,
+          left: 84,
+          right: 84,
+          top: 194,
           display: "flex",
           justifyContent: "space-between",
           fontFamily: "ui-monospace, Menlo, monospace",
           fontSize: 26,
           letterSpacing: 1,
-          color: KREM,
-          opacity: 0.8,
+          color: C.thunder,
+          opacity: 0.45,
         }}
       >
         <span>// testimoni · klien jokoding</span>
         <span>2026</span>
       </div>
-      <div style={{ ...card(48), position: "absolute", left: PANEL.x, top: PANEL.y, width: PANEL.w, height: PANEL.h, background: KREM }} />
     </AbsoluteFill>
   );
 };
