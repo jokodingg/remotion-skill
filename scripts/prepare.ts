@@ -62,13 +62,14 @@ async function transcribeAll(
   files: string[],
   cacheFile: string,
   transcribe: typeof transcribeAudio,
+  hint: string,
 ): Promise<Record<string, HeardWord[]>> {
   const cached = readTranscript(cacheFile);
   const next: Transcript = {};
   for (const file of files) {
     const hash = await fileHash(join(voDir, file));
     const hit = cached[file];
-    next[file] = hit && hit.hash === hash ? hit : { hash, words: await transcribe(join(voDir, file)) };
+    next[file] = hit && hit.hash === hash ? hit : { hash, words: await transcribe(join(voDir, file), hint) };
   }
   writeFileSync(cacheFile, JSON.stringify(next, null, 2) + "\n");
   return Object.fromEntries(files.map((f) => [f, next[f].words]));
@@ -116,7 +117,9 @@ export async function runPrepare(slug: string, root: string, deps: Deps = {}): P
   const lineIds = script.lines.map((l) => l.id);
   const format = detectVoFormat(existsSync(voDir) ? readdirSync(voDir) : [], lineIds);
   const files = format.mode === "single" ? [format.file] : lineIds.map((id) => format.files[id]);
-  const heard = await transcribeAll(voDir, files, join(dir, "transcript.json"), transcribe);
+  // A short word list: a full-script prompt makes whisper hallucinate ("terima kasih sudah menonton").
+  const hint = [...new Set(["jokoding", ...script.lines.flatMap((l) => l.keywords)])].join(" ");
+  const heard = await transcribeAll(voDir, files, join(dir, "transcript.json"), transcribe, hint);
 
   const publicSrc = (file: string) => `videos/${slug}/vo/${parse(file).name}.mp3`;
   let vo: BuildInput["vo"];
@@ -203,12 +206,12 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
     process.exit(1);
   }
   let whisperReady = false;
-  const transcribe: typeof transcribeAudio = async (file) => {
+  const transcribe: typeof transcribeAudio = async (file, hint) => {
     if (!whisperReady) {
       await ensureWhisper();
       whisperReady = true;
     }
-    return transcribeAudio(file);
+    return transcribeAudio(file, hint);
   };
   try {
     printReport(await runPrepare(slug, process.cwd(), { transcribe }));

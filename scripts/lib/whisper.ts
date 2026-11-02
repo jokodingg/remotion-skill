@@ -1,8 +1,10 @@
-import { execFileSync } from "node:child_process";
+import { execFile, execFileSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import { mkdtemp, rm } from "node:fs/promises";
 import { homedir, tmpdir } from "node:os";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { promisify } from "node:util";
 import {
   downloadWhisperModel,
   installWhisperCpp,
@@ -16,6 +18,13 @@ import { toWav16k } from "./ffmpeg";
 export const WHISPER_DIR = `${homedir()}/Library/Caches/jokoding-whisper`;
 export const WHISPER_VERSION = "1.7.4";
 export const WHISPER_MODEL = "large-v3-turbo";
+
+/** faster-whisper (Python, CPU): needs no cmake and runs inside the Claude Code sandbox. See ADR 0006. */
+export const FW_DIR = `${homedir()}/Library/Caches/jokoding-faster-whisper`;
+export const FW_MODEL = "large-v3-turbo";
+const FW_PYTHON = join(FW_DIR, "fw-venv", "bin", "python");
+const FW_SCRIPT = join(dirname(fileURLToPath(import.meta.url)), "fw_transcribe.py");
+const BASE_PYTHON = "/opt/homebrew/bin/python3.11";
 
 function cppExecutable(): string {
   return getWhisperExecutablePath(WHISPER_DIR, WHISPER_VERSION);
@@ -39,19 +48,48 @@ function hasCmake(): boolean {
   }
 }
 
+function fwReady(): boolean {
+  try {
+    execFileSync(FW_PYTHON, ["-I", "-c", "import faster_whisper"], { stdio: "ignore" });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/** Creates the faster-whisper venv. The model downloads on first transcription. */
+function installFasterWhisper(): void {
+  if (fwReady()) return;
+  console.log(`Memasang faster-whisper di ${FW_DIR} …`);
+  execFileSync(BASE_PYTHON, ["-m", "venv", join(FW_DIR, "fw-venv")], { stdio: "inherit" });
+  execFileSync(FW_PYTHON, ["-m", "pip", "install", "--no-cache-dir", "faster-whisper"], { stdio: "inherit" });
+}
+
+async function transcribeWithFasterWhisper(file: string, hint: string): Promise<HeardWord[]> {
+  const { stdout } = await promisify(execFile)(
+    FW_PYTHON,
+    ["-I", FW_SCRIPT, file, FW_MODEL, join(FW_DIR, "fw-models"), "id", hint],
+    { maxBuffer: 64 * 1024 * 1024 },
+  );
+  return JSON.parse(stdout) as HeardWord[];
+}
+
 async function downloadWebGpuModel(): Promise<void> {
   const { downloadWhisperModel: downloadWebGpu } = await import("@remotion/whisper-webgpu");
   await downloadWebGpu({ model: WHISPER_MODEL });
 }
 
 /**
- * Prepares transcription. Prefers whisper.cpp; when cmake is missing or the build
- * fails, downloads the whisper-webgpu model instead (see ADR 0005).
+ * Prepares transcription. Prefers whisper.cpp; when cmake is missing uses faster-whisper
+ * (ADR 0006); when the whisper.cpp build fails, downloads the whisper-webgpu model (ADR 0005).
  */
 export async function ensureWhisper(): Promise<void> {
+  if (cppReady() || fwReady()) return;
   let cppError: string | null = null;
   if (!hasCmake() && !existsSync(cppExecutable())) {
-    console.log("cmake tidak ditemukan — memakai whisper-webgpu. Untuk whisper.cpp: brew install cmake");
+    console.log("cmake tidak ditemukan — memakai faster-whisper. Untuk whisper.cpp: brew install cmake");
+    installFasterWhisper();
+    return;
     cppError = "cmake tidak ditemukan";
   } else {
     try {
@@ -156,10 +194,15 @@ async function transcribeWithWebGpu(file: string): Promise<HeardWord[]> {
 
 /**
  * Transcribes an audio file to word-level timestamps (Indonesian). Uses whisper.cpp
- * when installed, otherwise whisper-webgpu.
+ * when installed, else faster-whisper when installed, else whisper-webgpu. `hint` (a short
+ * word list such as the Kata Kunci) biases faster-whisper toward the script's spelling.
  */
-export async function transcribeAudio(file: string): Promise<HeardWord[]> {
-  const words = cppReady() ? await transcribeWithCpp(file) : await transcribeWithWebGpu(file);
+export async function transcribeAudio(file: string, hint = ""): Promise<HeardWord[]> {
+  const words = cppReady()
+    ? await transcribeWithCpp(file)
+    : fwReady()
+      ? await transcribeWithFasterWhisper(file, hint)
+      : await transcribeWithWebGpu(file);
   return words
     .map((w) => ({ ...w, text: w.text.trim() }))
     .filter((w) => w.text !== "");
