@@ -4,89 +4,120 @@
   "title": "Testimoni Klien",
   "cta": false,
   "fps": 60,
-  "durationMs": 33660,
+  "durationMs": 39778,
   "tailMs": 800,
   "voOffsetMs": 0,
   "vo": {
-    "mode": "single",
-    "src": "videos/2026-11-03-testimoni-klien/vo/vo.mp3"
+    "mode": "perLine",
+    "files": [
+      {
+        "lineId": "01",
+        "src": "videos/2026-11-03-testimoni-klien/vo/01.mp3",
+        "startMs": 0
+      },
+      {
+        "lineId": "02",
+        "src": "videos/2026-11-03-testimoni-klien/vo/02.mp3",
+        "startMs": 5936
+      },
+      {
+        "lineId": "03",
+        "src": "videos/2026-11-03-testimoni-klien/vo/03.mp3",
+        "startMs": 10827
+      },
+      {
+        "lineId": "04",
+        "src": "videos/2026-11-03-testimoni-klien/vo/04.mp3",
+        "startMs": 17625
+      },
+      {
+        "lineId": "05",
+        "src": "videos/2026-11-03-testimoni-klien/vo/05.mp3",
+        "startMs": 23482
+      },
+      {
+        "lineId": "06",
+        "src": "videos/2026-11-03-testimoni-klien/vo/06.mp3",
+        "startMs": 31899
+      }
+    ]
   },
   "lines": [
     {
       "id": "01",
       "speaker": "joks",
-      "tag": "excited",
+      "tag": "curious",
       "startMs": 0,
-      "durMs": 3200,
+      "durMs": 5936,
       "words": [
         {
-          "text": "Begini",
-          "startMs": 0,
-          "endMs": 520,
+          "text": "Pas",
+          "startMs": 80,
+          "endMs": 240,
           "keyword": false,
           "inserted": false
         },
         {
-          "text": "nih",
-          "startMs": 520,
-          "endMs": 620,
+          "text": "sidang",
+          "startMs": 320,
+          "endMs": 720,
           "keyword": false,
           "inserted": false
         },
         {
-          "text": "testimoni",
-          "startMs": 620,
-          "endMs": 1240,
+          "text": "ditanyain",
+          "startMs": 800,
+          "endMs": 1280,
+          "keyword": false,
+          "inserted": false
+        },
+        {
+          "text": "detail",
+          "startMs": 1440,
+          "endMs": 1600,
           "keyword": true,
           "inserted": false
         },
         {
-          "text": "dari",
-          "startMs": 1240,
-          "endMs": 1440,
+          "text": "banget,",
+          "startMs": 1680,
+          "endMs": 2400,
           "keyword": false,
           "inserted": false
         },
         {
-          "text": "client",
-          "startMs": 1440,
-          "endMs": 1840,
-          "keyword": false,
-          "inserted": false
-        },
-        {
-          "text": "yang",
-          "startMs": 1840,
-          "endMs": 1960,
-          "keyword": false,
-          "inserted": false
-        },
-        {
-          "text": "udah",
-          "startMs": 1960,
-          "endMs": 2140,
-          "keyword": false,
-          "inserted": false
-        },
-        {
-          "text": "order",
-          "startMs": 2140,
-          "endMs": 2520,
-          "keyword": false,
-          "inserted": false
-        },
-        {
-          "text": "di",
-          "startMs": 2520,
-          "endMs": 2680,
-          "keyword": false,
-          "inserted": false
-        },
-        {
-          "text": "jokoding.",
-          "startMs": 2680,
+          "text": "untungnya",
+          "startMs": 2640,
           "endMs": 3200,
           "keyword": false,
+          "inserted": false
+        },
+        {
+          "text": "bisa",
+          "startMs": 3240,
+          "endMs": 3440,
+          "keyword": false,
+          "inserted": false
+        },
+        {
+          "text": "jawab",
+          "startMs": 3600,
+          "endMs": 4000,
+          "keyword": false,
+          "inserted": false
+        },
+        {
+          "text": "dan",
+          "startMs": 4080,
+          "endMs": 4160,
+          "keyword": false,
+          "inserted": false
+        },
+        {
+          "text": "meyakinkan.",
+          "startMs": 4213,
+          "endMs": 5280,
+          "keyword": true,
           "inserted": false
         }
       ],
@@ -95,105 +126,77 @@
     {
       "id": "02",
       "speaker": "joks",
-      "tag": "casual",
-      "startMs": 3200,
-      "durMs": 5920,
+      "tag": "excited",
+      "startMs": 5936,
+      "durMs": 4891,
       "words": [
         {
-          "text": "Katanya,",
-          "startMs": 3200,
-          "endMs": 4260,
+          "text": "Begini",
+          "startMs": 6016,
+          "endMs": 6416,
           "keyword": false,
           "inserted": false
         },
         {
-          "text": "besok",
-          "startMs": 4260,
-          "endMs": 4920,
+          "text": "nih",
+          "startMs": 6496,
+          "endMs": 6736,
           "keyword": false,
           "inserted": false
         },
         {
-          "text": "aku",
-          "startMs": 4920,
-          "endMs": 5100,
-          "keyword": false,
-          "inserted": false
-        },
-        {
-          "text": "sidang",
-          "startMs": 5100,
-          "endMs": 5560,
+          "text": "testimoni",
+          "startMs": 6976,
+          "endMs": 7456,
           "keyword": true,
           "inserted": false
         },
         {
-          "text": "kak,",
-          "startMs": 5560,
-          "endMs": 6060,
+          "text": "dari",
+          "startMs": 7536,
+          "endMs": 7696,
           "keyword": false,
           "inserted": false
         },
         {
-          "text": "thanks",
-          "startMs": 6060,
-          "endMs": 6360,
+          "text": "client",
+          "startMs": 7896,
+          "endMs": 8096,
           "keyword": false,
           "inserted": false
         },
         {
-          "text": "ya",
-          "startMs": 6360,
-          "endMs": 6560,
+          "text": "yang",
+          "startMs": 8176,
+          "endMs": 8256,
           "keyword": false,
           "inserted": false
         },
         {
           "text": "udah",
-          "startMs": 6560,
-          "endMs": 6780,
+          "startMs": 8336,
+          "endMs": 8496,
           "keyword": false,
           "inserted": false
         },
         {
-          "text": "bantu",
-          "startMs": 6780,
-          "endMs": 7040,
+          "text": "konsultasi",
+          "startMs": 8549,
+          "endMs": 9136,
           "keyword": false,
           "inserted": false
         },
         {
-          "text": "tugas",
-          "startMs": 7040,
-          "endMs": 7340,
+          "text": "di",
+          "startMs": 9176,
+          "endMs": 9216,
           "keyword": false,
           "inserted": false
         },
         {
-          "text": "akhirnya.",
-          "startMs": 7340,
-          "endMs": 7820,
-          "keyword": false,
-          "inserted": false
-        },
-        {
-          "text": "Semoga",
-          "startMs": 7820,
-          "endMs": 8460,
-          "keyword": false,
-          "inserted": false
-        },
-        {
-          "text": "lancar",
-          "startMs": 8460,
-          "endMs": 8920,
-          "keyword": false,
-          "inserted": false
-        },
-        {
-          "text": "ya!",
-          "startMs": 8920,
-          "endMs": 9120,
+          "text": "jokoding.",
+          "startMs": 9296,
+          "endMs": 10336,
           "keyword": false,
           "inserted": false
         }
@@ -203,120 +206,99 @@
     {
       "id": "03",
       "speaker": "joks",
-      "tag": "curious",
-      "startMs": 9120,
-      "durMs": 6420,
+      "tag": "casual",
+      "startMs": 10827,
+      "durMs": 6798,
       "words": [
         {
-          "text": "Ada",
-          "startMs": 9120,
-          "endMs": 9800,
+          "text": "Katanya,",
+          "startMs": 10907,
+          "endMs": 11787,
           "keyword": false,
           "inserted": false
         },
         {
-          "text": "juga",
-          "startMs": 9800,
-          "endMs": 10080,
+          "text": "besok",
+          "startMs": 11947,
+          "endMs": 12187,
           "keyword": false,
           "inserted": false
         },
         {
-          "text": "nih",
-          "startMs": 10080,
-          "endMs": 10260,
-          "keyword": false,
-          "inserted": false
-        },
-        {
-          "text": "yang",
-          "startMs": 10260,
-          "endMs": 10480,
-          "keyword": false,
-          "inserted": false
-        },
-        {
-          "text": "bilang",
-          "startMs": 10480,
-          "endMs": 10880,
-          "keyword": false,
-          "inserted": false
-        },
-        {
-          "text": "kalo",
-          "startMs": 10880,
-          "endMs": 11160,
-          "keyword": false,
-          "inserted": false
-        },
-        {
-          "text": "pas",
-          "startMs": 11160,
-          "endMs": 11400,
+          "text": "aku",
+          "startMs": 12267,
+          "endMs": 12427,
           "keyword": false,
           "inserted": false
         },
         {
           "text": "sidang",
-          "startMs": 11400,
-          "endMs": 11700,
-          "keyword": false,
-          "inserted": false
-        },
-        {
-          "text": "ditanyain",
-          "startMs": 11700,
-          "endMs": 12160,
-          "keyword": false,
-          "inserted": false
-        },
-        {
-          "text": "detail",
-          "startMs": 12160,
-          "endMs": 12460,
+          "startMs": 12587,
+          "endMs": 12907,
           "keyword": true,
           "inserted": false
         },
         {
-          "text": "banget,",
-          "startMs": 12460,
-          "endMs": 12940,
+          "text": "kak,",
+          "startMs": 12960,
+          "endMs": 13387,
           "keyword": false,
           "inserted": false
         },
         {
-          "text": "untungnya",
-          "startMs": 12940,
-          "endMs": 13840,
+          "text": "makasih",
+          "startMs": 13507,
+          "endMs": 13867,
           "keyword": false,
           "inserted": false
         },
         {
-          "text": "bisa",
-          "startMs": 13840,
-          "endMs": 14080,
+          "text": "udah",
+          "startMs": 13947,
+          "endMs": 14067,
           "keyword": false,
           "inserted": false
         },
         {
-          "text": "jawab",
-          "startMs": 14080,
-          "endMs": 14580,
+          "text": "dibimbing",
+          "startMs": 14107,
+          "endMs": 14427,
           "keyword": false,
           "inserted": false
         },
         {
-          "text": "dan",
-          "startMs": 14580,
-          "endMs": 14820,
+          "text": "sampai",
+          "startMs": 14507,
+          "endMs": 14667,
           "keyword": false,
           "inserted": false
         },
         {
-          "text": "meyakinkan.",
-          "startMs": 14820,
-          "endMs": 15540,
-          "keyword": true,
+          "text": "paham.",
+          "startMs": 14747,
+          "endMs": 15307,
+          "keyword": false,
+          "inserted": false
+        },
+        {
+          "text": "Semoga",
+          "startMs": 15547,
+          "endMs": 15867,
+          "keyword": false,
+          "inserted": false
+        },
+        {
+          "text": "lancar",
+          "startMs": 15907,
+          "endMs": 16347,
+          "keyword": false,
+          "inserted": false
+        },
+        {
+          "text": "ya!",
+          "startMs": 16427,
+          "endMs": 17147,
+          "keyword": false,
           "inserted": false
         }
       ],
@@ -326,184 +308,189 @@
       "id": "04",
       "speaker": "joks",
       "tag": "happy",
-      "startMs": 15540,
-      "durMs": 4400,
+      "startMs": 17625,
+      "durMs": 5857,
       "words": [
         {
           "text": "Sekarang",
-          "startMs": 15540,
-          "endMs": 16240,
+          "startMs": 17705,
+          "endMs": 18345,
           "keyword": false,
           "inserted": false
         },
         {
           "text": "tinggal",
-          "startMs": 16240,
-          "endMs": 16660,
+          "startMs": 18425,
+          "endMs": 18665,
           "keyword": false,
           "inserted": false
         },
         {
           "text": "nunggu",
-          "startMs": 16660,
-          "endMs": 16920,
+          "startMs": 18745,
+          "endMs": 18905,
           "keyword": false,
           "inserted": false
         },
         {
           "text": "wisuda.",
-          "startMs": 16920,
-          "endMs": 17400,
+          "startMs": 19025,
+          "endMs": 19745,
           "keyword": true,
           "inserted": false
         },
         {
           "text": "Arigatoo",
-          "startMs": 17400,
-          "endMs": 18740,
+          "startMs": 20825,
+          "endMs": 21305,
           "keyword": false,
           "inserted": false
         },
         {
           "text": "gozaimas",
-          "startMs": 18740,
-          "endMs": 19340,
+          "startMs": 21385,
+          "endMs": 22025,
           "keyword": false,
           "inserted": false
         },
         {
           "text": "katanya.",
-          "startMs": 19340,
-          "endMs": 19940,
+          "startMs": 22185,
+          "endMs": 23065,
           "keyword": false,
           "inserted": false
         }
       ],
-      "pauses": []
+      "pauses": [
+        {
+          "atMs": 19745,
+          "durMs": 1080
+        }
+      ]
     },
     {
       "id": "05",
       "speaker": "joks",
       "tag": "excited",
-      "startMs": 19940,
-      "durMs": 7420,
+      "startMs": 23482,
+      "durMs": 8417,
       "words": [
         {
           "text": "Project",
-          "startMs": 19940,
-          "endMs": 20640,
+          "startMs": 23825,
+          "endMs": 23882,
           "keyword": false,
           "inserted": false
         },
         {
           "text": "yang",
-          "startMs": 20640,
-          "endMs": 20760,
+          "startMs": 23922,
+          "endMs": 23962,
           "keyword": false,
           "inserted": false
         },
         {
           "text": "kita",
-          "startMs": 20760,
-          "endMs": 20960,
+          "startMs": 24042,
+          "endMs": 24202,
           "keyword": false,
           "inserted": false
         },
         {
-          "text": "kerjain",
-          "startMs": 20960,
-          "endMs": 21400,
+          "text": "dampingi",
+          "startMs": 24242,
+          "endMs": 24682,
           "keyword": false,
           "inserted": false
         },
         {
           "text": "juga",
-          "startMs": 21400,
-          "endMs": 21600,
+          "startMs": 24762,
+          "endMs": 24922,
           "keyword": false,
           "inserted": false
         },
         {
           "text": "udah",
-          "startMs": 21600,
-          "endMs": 21800,
+          "startMs": 25002,
+          "endMs": 25242,
           "keyword": false,
           "inserted": false
         },
         {
           "text": "banyak",
-          "startMs": 21800,
-          "endMs": 22200,
+          "startMs": 25402,
+          "endMs": 25722,
           "keyword": false,
           "inserted": false
         },
         {
           "text": "loh,",
-          "startMs": 22200,
-          "endMs": 22420,
+          "startMs": 25842,
+          "endMs": 26282,
           "keyword": false,
           "inserted": false
         },
         {
           "text": "ada",
-          "startMs": 22420,
-          "endMs": 23020,
+          "startMs": 26362,
+          "endMs": 26602,
           "keyword": false,
           "inserted": false
         },
         {
           "text": "web,",
-          "startMs": 23020,
-          "endMs": 23520,
+          "startMs": 26682,
+          "endMs": 27242,
           "keyword": true,
           "inserted": false
         },
         {
           "text": "mobile,",
-          "startMs": 23520,
-          "endMs": 24280,
+          "startMs": 27322,
+          "endMs": 28042,
           "keyword": true,
           "inserted": false
         },
         {
           "text": "aplikasi,",
-          "startMs": 24280,
-          "endMs": 25180,
+          "startMs": 28122,
+          "endMs": 29002,
           "keyword": false,
           "inserted": false
         },
         {
           "text": "IoT,",
-          "startMs": 25180,
-          "endMs": 25840,
+          "startMs": 29082,
+          "endMs": 29802,
           "keyword": true,
           "inserted": false
         },
         {
           "text": "dan",
-          "startMs": 25840,
-          "endMs": 26220,
+          "startMs": 29882,
+          "endMs": 29962,
           "keyword": false,
           "inserted": false
         },
         {
           "text": "masih",
-          "startMs": 26220,
-          "endMs": 26680,
+          "startMs": 30042,
+          "endMs": 30282,
           "keyword": false,
           "inserted": false
         },
         {
           "text": "banyak",
-          "startMs": 26680,
-          "endMs": 26980,
+          "startMs": 30362,
+          "endMs": 30762,
           "keyword": false,
           "inserted": false
         },
         {
           "text": "lagi!",
-          "startMs": 26980,
-          "endMs": 27360,
+          "startMs": 30922,
+          "endMs": 31482,
           "keyword": false,
           "inserted": false
         }
@@ -514,111 +501,132 @@
       "id": "06",
       "speaker": "joks",
       "tag": "excited",
-      "startMs": 27360,
-      "durMs": 5500,
+      "startMs": 31899,
+      "durMs": 7079,
       "words": [
         {
           "text": "Mau",
-          "startMs": 27360,
-          "endMs": 27860,
+          "startMs": 31979,
+          "endMs": 32139,
+          "keyword": false,
+          "inserted": false
+        },
+        {
+          "text": "project",
+          "startMs": 32219,
+          "endMs": 32539,
           "keyword": false,
           "inserted": false
         },
         {
           "text": "tugas",
-          "startMs": 27860,
-          "endMs": 28160,
+          "startMs": 32619,
+          "endMs": 32779,
           "keyword": false,
           "inserted": false
         },
         {
           "text": "akhirmu",
-          "startMs": 28160,
-          "endMs": 28520,
+          "startMs": 32859,
+          "endMs": 33259,
           "keyword": false,
           "inserted": false
         },
         {
-          "text": "kelar",
-          "startMs": 28520,
-          "endMs": 28740,
+          "text": "dibimbing",
+          "startMs": 33299,
+          "endMs": 33659,
           "keyword": false,
           "inserted": false
         },
         {
-          "text": "kaya",
-          "startMs": 28740,
-          "endMs": 28920,
+          "text": "kayak",
+          "startMs": 33739,
+          "endMs": 33899,
           "keyword": false,
           "inserted": false
         },
         {
           "text": "mereka?",
-          "startMs": 28920,
-          "endMs": 29300,
+          "startMs": 34059,
+          "endMs": 34659,
           "keyword": false,
           "inserted": false
         },
         {
           "text": "Langsung",
-          "startMs": 29300,
-          "endMs": 30120,
+          "startMs": 34859,
+          "endMs": 35179,
           "keyword": false,
           "inserted": false
         },
         {
-          "text": "klik",
-          "startMs": 30120,
-          "endMs": 30360,
+          "text": "cek",
+          "startMs": 35259,
+          "endMs": 35419,
           "keyword": false,
           "inserted": false
         },
         {
-          "text": "link",
-          "startMs": 30360,
-          "endMs": 30500,
+          "text": "profil",
+          "startMs": 35579,
+          "endMs": 35739,
+          "keyword": true,
+          "inserted": false
+        },
+        {
+          "text": "jokoding,",
+          "startMs": 35779,
+          "endMs": 36459,
           "keyword": false,
           "inserted": false
         },
         {
-          "text": "bawah",
-          "startMs": 30500,
-          "endMs": 30920,
+          "text": "terus",
+          "startMs": 36539,
+          "endMs": 36779,
           "keyword": false,
           "inserted": false
         },
         {
-          "text": "ini",
-          "startMs": 30920,
-          "endMs": 31140,
-          "keyword": false,
+          "text": "follow",
+          "startMs": 36859,
+          "endMs": 37259,
+          "keyword": true,
           "inserted": false
         },
         {
           "text": "buat",
-          "startMs": 31140,
-          "endMs": 31460,
+          "startMs": 37379,
+          "endMs": 37499,
           "keyword": false,
           "inserted": false
         },
         {
-          "text": "konsultasi",
-          "startMs": 31460,
-          "endMs": 31980,
-          "keyword": true,
+          "text": "lihat",
+          "startMs": 37539,
+          "endMs": 37739,
+          "keyword": false,
           "inserted": false
         },
         {
-          "text": "gratis",
-          "startMs": 31980,
-          "endMs": 32420,
-          "keyword": true,
+          "text": "project",
+          "startMs": 37899,
+          "endMs": 38059,
+          "keyword": false,
+          "inserted": false
+        },
+        {
+          "text": "lainnya",
+          "startMs": 38179,
+          "endMs": 38459,
+          "keyword": false,
           "inserted": false
         },
         {
           "text": "ya!",
-          "startMs": 32420,
-          "endMs": 32560,
+          "startMs": 38539,
+          "endMs": 39019,
           "keyword": false,
           "inserted": false
         }
@@ -627,23 +635,5 @@
     }
   ],
   "music": null,
-  "diffs": [
-    {
-      "line": "01",
-      "kind": "changed",
-      "expected": "client",
-      "heard": "klien"
-    },
-    {
-      "line": "03",
-      "kind": "changed",
-      "expected": "kalo",
-      "heard": "kalau"
-    },
-    {
-      "line": "06",
-      "kind": "missing",
-      "expected": "di"
-    }
-  ]
+  "diffs": []
 }

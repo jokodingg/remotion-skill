@@ -13,33 +13,33 @@
     {
       "id": "01",
       "speaker": "joks",
+      "tag": "curious",
+      "spoken": "Pas sidang ditanyain detail banget, [excited] untungnya bisa jawab dan meyakinkan.",
+      "keywords": [
+        "detail",
+        "meyakinkan"
+      ],
+      "visual": "Kartu SS 2 ('ditanyain bget... untungnyaa aku bisa jawab') di atas, kalimat kunci disorot Glow; footage smart-trashbin.mp4 (scan brokoli lalu flap) + foto ESP32 IMG_4893. Joks kaget saat 'detail', lalu jempol saat 'meyakinkan'."
+    },
+    {
+      "id": "02",
+      "speaker": "joks",
       "tag": "excited",
-      "spoken": "Begini nih testimoni dari client yang udah order di jokoding.",
+      "spoken": "Begini nih testimoni dari client yang udah konsultasi di jokoding.",
       "keywords": [
         "testimoni"
       ],
       "visual": "Gaya referensi igexport: Joks besar kanan bawah (terpotong tepi), Ekspresi halo melambai. Caption Kata sebagai judul kiri atas. Kartu-kartu chat bertumpuk masuk di tengah. Latar Mint Cream."
     },
     {
-      "id": "02",
+      "id": "03",
       "speaker": "joks",
       "tag": "casual",
-      "spoken": "Katanya, besok aku sidang kak, thanks ya udah bantu tugas akhirnya. [warmly] Semoga lancar ya!",
+      "spoken": "Katanya, besok aku sidang kak, makasih udah dibimbing sampai paham. [warmly] Semoga lancar ya!",
       "keywords": [
         "sidang"
       ],
       "visual": "Kartu SS 1 (WhatsApp Image 2026-11-03 at 00.33.34.jpeg, 'besok aku sidang') di atas; di bawahnya kartu ponsel berisi screenshot bot hoax-checker (IMG_4878/4889/4890/4879) yang di-scroll, label kecil 'proyek klien jokoding'. Joks nunjuk ke chat."
-    },
-    {
-      "id": "03",
-      "speaker": "joks",
-      "tag": "curious",
-      "spoken": "Ada juga nih yang bilang kalo pas sidang ditanyain detail banget, [excited] untungnya bisa jawab dan meyakinkan.",
-      "keywords": [
-        "detail",
-        "meyakinkan"
-      ],
-      "visual": "Kartu SS 2 ('ditanyain bget... untungnyaa aku bisa jawab') di atas, kalimat kunci disorot Glow; footage smart-trashbin.mp4 (scan brokoli lalu flap) + foto ESP32 IMG_4893. Joks kaget saat 'detail', lalu jempol saat 'meyakinkan'."
     },
     {
       "id": "04",
@@ -55,7 +55,7 @@
       "id": "05",
       "speaker": "joks",
       "tag": "excited",
-      "spoken": "Project yang kita kerjain juga udah banyak loh, ada web, mobile, aplikasi, IoT, dan masih banyak lagi!",
+      "spoken": "Project yang kita dampingi juga udah banyak loh, ada web, mobile, aplikasi, IoT, dan masih banyak lagi!",
       "keywords": [
         "web",
         "mobile",
@@ -67,12 +67,12 @@
       "id": "06",
       "speaker": "joks",
       "tag": "excited",
-      "spoken": "Mau tugas akhirmu kelar kaya mereka? Langsung klik link di bawah ini buat konsultasi gratis ya!",
+      "spoken": "Mau project tugas akhirmu dibimbing kayak mereka? Langsung cek profil jokoding, terus follow buat lihat project lainnya ya!",
       "keywords": [
-        "konsultasi",
-        "gratis"
+        "profil",
+        "follow"
       ],
-      "visual": "Latar Lawn Green penuh seperti penutup referensi. Panah/tombol 'Konsultasi gratis' menunjuk ke bawah (ke link). Joks jempol lalu nunjuk ke bawah. CtaEnd di tail."
+      "visual": "Tombol 'Cek profil' + chip 'Follow @jokoding', panah ke bawah menunjuk tombol 'Kunjungi profil Instagram' di iklan. Joks jempol lalu nunjuk ke bawah."
     }
   ]
 }

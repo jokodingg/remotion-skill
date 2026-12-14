@@ -380,32 +380,33 @@ const JoksHost: React.FC = () => {
     ((timeline.durationMs - timeline.tailMs) / 1000) * fps,
   );
 
-  const l2 = useLineFrames("02").start;
-  const sidang = useAtWord("02", "sidang");
-  const semoga = useAtWord("02", "Semoga");
+  const l2 = useLineFrames("03").start;
+  const sidang = useAtWord("03", "sidang");
+  const semoga = useAtWord("03", "Semoga");
   const web = useAtWord("05", "web,");
   const mobile = useAtWord("05", "mobile,");
   const aplikasi = useAtWord("05", "aplikasi,");
   const iot = useAtWord("05", "IoT,");
-  const l3 = useLineFrames("03").start;
-  const detail = useAtWord("03", "detail");
-  const meyakinkan = useAtWord("03", "meyakinkan");
+  const l3 = useLineFrames("01").start;
+  const detail = useAtWord("01", "detail");
+  const meyakinkan = useAtWord("01", "meyakinkan.");
   const l4 = useLineFrames("04").start;
   const arigatoo = useAtWord("04", "Arigatoo");
   const l5 = useLineFrames("05").start;
   const l6 = useLineFrames("06").start;
-  const konsultasi = useAtWord("06", "konsultasi");
+  const profil = useAtWord("06", "profil");
 
+  const l1 = useLineFrames("02").start;
   const schedule: [number, JoksExpression][] = [
-    [0, "halo"],
-    [l2, "nunjuk"],
     [l3, "bingung"],
     [detail, "kaget"],
     [meyakinkan, "jempol"],
+    [l1, "halo"],
+    [l2, "nunjuk"],
     [l4, "senang"],
     [l5, "nunjuk"],
     [l6, "senang"],
-    [konsultasi, "jempol"],
+    [profil, "jempol"],
   ];
   let idx = 0;
   for (let i = 0; i < schedule.length; i++)
@@ -437,9 +438,9 @@ const JoksHost: React.FC = () => {
       : base;
 
   const talk =
-    useTalk("01") +
     useTalk("02") +
     useTalk("03") +
+    useTalk("01") +
     useTalk("04") +
     useTalk("05") +
     useTalk("06");
@@ -448,7 +449,7 @@ const JoksHost: React.FC = () => {
   const hop =
     kick(frame, detail, 20) +
     kick(frame, meyakinkan, 24) +
-    kick(frame, konsultasi, 24);
+    kick(frame, profil, 24);
   const tilt = wiggle(frame, arigatoo, 7, 50);
 
   const y = (1 - enter) * -260 + exit * 0 - hop * 24 + float(frame, 2, 5);
@@ -496,17 +497,17 @@ const ProjectCard: React.FC<{ label: string; children: React.ReactNode }> = ({
 
 const SWIPE = { cx: 540, y: TOP + 20, w: 560, h: 620, gap: 620 } as const;
 
-/** 01 — "Begini nih testimoni…": cover + project swipe (one card per beat, neighbours peeking). */
+/** 02 — "Begini nih testimoni…": cover + project swipe (one card per beat, neighbours peeking). */
 const L01: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const { palette: C } = useBrand();
   const swipes = [
-    useAtWord("01", "testimoni"),
-    useAtWord("01", "client"),
-    useAtWord("01", "order"),
+    useAtWord("02", "testimoni"),
+    useAtWord("02", "client"),
+    useAtWord("02", "konsultasi"),
   ];
-  const jokoding = useAtWord("01", "jokoding.");
+  const jokoding = useAtWord("02", "jokoding.");
   const sp = (at: number) =>
     frame < at
       ? 0
@@ -653,13 +654,13 @@ const L01: React.FC = () => {
   );
 };
 
-/** 02 — client 1 ("besok aku sidang") + hoax-checker bot. */
+/** 03 — client 1 ("besok aku sidang") + hoax-checker bot. */
 const L02: React.FC = () => {
   const frame = useCurrentFrame();
-  const { start, end } = useLineFrames("02");
-  const besok = useAtWord("02", "besok");
-  const sidang = useAtWord("02", "sidang");
-  const semoga = useAtWord("02", "Semoga");
+  const { start, end } = useLineFrames("03");
+  const besok = useAtWord("03", "besok");
+  const sidang = useAtWord("03", "sidang");
+  const semoga = useAtWord("03", "Semoga");
   const bump = kick(frame, semoga, 24);
   return (
     <AbsoluteFill>
@@ -745,16 +746,16 @@ const StepStrip: React.FC<{ steps: { at: number; text: string }[] }> = ({
   );
 };
 
-/** 03 — client 2 ("ditanyain bget… bisa jawab") + smart trash bin in action (scan → AI → dipilah). */
+/** 01 — hook, client 2 ("ditanyain bget… bisa jawab") + smart trash bin in action (scan → AI → dipilah). */
 const L03: React.FC = () => {
   const frame = useCurrentFrame();
-  const { start, end } = useLineFrames("03");
-  const bilang = useAtWord("03", "bilang");
-  const ditanyain = useAtWord("03", "ditanyain");
-  const detail = useAtWord("03", "detail");
-  const jawab = useAtWord("03", "jawab");
-  const meyakinkan = useAtWord("03", "meyakinkan.");
-  const untungnya = useAtWord("03", "untungnya");
+  const { start, end } = useLineFrames("01");
+  const bilang = useAtWord("01", "Pas");
+  const ditanyain = useAtWord("01", "ditanyain");
+  const detail = useAtWord("01", "detail");
+  const jawab = useAtWord("01", "jawab");
+  const meyakinkan = useAtWord("01", "meyakinkan.");
+  const untungnya = useAtWord("01", "untungnya");
   const bump = kick(frame, meyakinkan, 24);
   const VID = { x: 330, y: TOP + 290, w: 420, h: 490 };
   return (
@@ -850,7 +851,7 @@ const L05: React.FC = () => {
   const { palette: C } = useBrand();
   const card = useCard();
   const { start } = useLineFrames("05");
-  const kerjain = useAtWord("05", "kerjain");
+  const kerjain = useAtWord("05", "dampingi");
   const banyak = useAtWord("05", "banyak");
   const loh = useAtWord("05", "loh,");
   const web = useAtWord("05", "web,");
@@ -1030,19 +1031,19 @@ const L05: React.FC = () => {
   );
 };
 
-/** 06 — CTA: "Mau tugas akhirmu kelar…? Langsung klik link di bawah ini buat konsultasi gratis ya!" */
+/** 06 — CTA profile visit: "Mau project tugas akhirmu dibimbing…? Langsung cek profil jokoding, terus follow…" */
 const L06: React.FC = () => {
   const frame = useCurrentFrame();
   const { palette: C } = useBrand();
   const card = useCard();
   const { start } = useLineFrames("06");
-  const kelar = useAtWord("06", "kelar");
+  const dibimbing = useAtWord("06", "dibimbing");
   const mereka = useAtWord("06", "mereka?");
   const langsung = useAtWord("06", "Langsung");
-  const klik = useAtWord("06", "klik");
-  const konsultasi = useAtWord("06", "konsultasi");
-  const gratis = useAtWord("06", "gratis");
-  const press = kick(frame, klik, 16) + kick(frame, konsultasi, 18);
+  const cek = useAtWord("06", "cek");
+  const profil = useAtWord("06", "profil");
+  const follow = useAtWord("06", "follow");
+  const press = kick(frame, cek, 16) + kick(frame, profil, 18);
   const arrowBob = Math.max(0, Math.sin((frame - langsung) / 7)) * 26;
   return (
     <AbsoluteFill>
@@ -1052,7 +1053,7 @@ const L06: React.FC = () => {
             x={300}
             y={TOP + 60}
             at={start + 6}
-            rotate={-4 + wiggle(frame, kelar, 6, 30)}
+            rotate={-4 + wiggle(frame, dibimbing, 6, 30)}
             bump={kick(frame, mereka, 24)}
           >
             <GradCap width={460} />
@@ -1084,13 +1085,13 @@ const L06: React.FC = () => {
               textAlign: "center",
             }}
           >
-            Konsultasi
+            Cek profil
             <br />
-            gratis
+            @jokoding
           </div>
         </div>
       </Slot>
-      <Slot x={90} y={TOP - 14} at={gratis} rotate={-10}>
+      <Slot x={90} y={TOP - 14} at={follow} rotate={-10}>
         <div
           style={{
             ...card(999),
@@ -1102,11 +1103,11 @@ const L06: React.FC = () => {
             color: C.thunder,
           }}
         >
-          GRATIS!
+          FOLLOW!
         </div>
       </Slot>
-      <Sparks at={gratis} cx={540} cy={TOP + 190} r={260} />
-      <Slot x={455} y={TOP + 380} at={klik}>
+      <Sparks at={follow} cx={540} cy={TOP + 190} r={260} />
+      <Slot x={455} y={TOP + 380} at={cek}>
         <svg
           width={170}
           height={210}
@@ -1143,13 +1144,13 @@ export const Scenes: React.FC = () => (
   <AbsoluteFill>
     <CarouselBackdrop />
     <LineTransition lineId="01" kind="cut">
-      <L01 />
+      <L03 />
     </LineTransition>
     <LineTransition lineId="02" kind="whip">
-      <L02 />
+      <L01 />
     </LineTransition>
-    <LineTransition lineId="03" kind="scale">
-      <L03 />
+    <LineTransition lineId="03" kind="whip">
+      <L02 />
     </LineTransition>
     <LineTransition lineId="04" kind="whip">
       <L04 />

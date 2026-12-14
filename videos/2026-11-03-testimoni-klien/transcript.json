@@ -1,401 +1,406 @@
 {
-  "vo.mp3": {
-    "hash": "fdc6918abdc5779232fa8edd1238c35599e745e99347318d8e08416d93679f54",
+  "01.mp3": {
+    "hash": "74215e7ed96545e5ca814acca8b37d7b1d5509a3f1e44aab1568a96ff969a6cc",
     "words": [
       {
-        "text": "begini",
-        "startMs": 0,
-        "endMs": 520
-      },
-      {
-        "text": "nih",
-        "startMs": 520,
-        "endMs": 620
-      },
-      {
-        "text": "testimoni",
-        "startMs": 620,
-        "endMs": 1240
-      },
-      {
-        "text": "dari",
-        "startMs": 1240,
-        "endMs": 1440
-      },
-      {
-        "text": "klien",
-        "startMs": 1440,
-        "endMs": 1840
-      },
-      {
-        "text": "yang",
-        "startMs": 1840,
-        "endMs": 1960
-      },
-      {
-        "text": "udah",
-        "startMs": 1960,
-        "endMs": 2140
-      },
-      {
-        "text": "order",
-        "startMs": 2140,
-        "endMs": 2520
-      },
-      {
-        "text": "di",
-        "startMs": 2520,
-        "endMs": 2680
-      },
-      {
-        "text": "jokoding",
-        "startMs": 2680,
-        "endMs": 3200
-      },
-      {
-        "text": "katanya",
-        "startMs": 3200,
-        "endMs": 4260
-      },
-      {
-        "text": "besok",
-        "startMs": 4260,
-        "endMs": 4920
-      },
-      {
-        "text": "aku",
-        "startMs": 4920,
-        "endMs": 5100
-      },
-      {
-        "text": "sidang",
-        "startMs": 5100,
-        "endMs": 5560
-      },
-      {
-        "text": "kak",
-        "startMs": 5560,
-        "endMs": 6060
-      },
-      {
-        "text": "thanks",
-        "startMs": 6060,
-        "endMs": 6360
-      },
-      {
-        "text": "ya",
-        "startMs": 6360,
-        "endMs": 6560
-      },
-      {
-        "text": "udah",
-        "startMs": 6560,
-        "endMs": 6780
-      },
-      {
-        "text": "bantu",
-        "startMs": 6780,
-        "endMs": 7040
-      },
-      {
-        "text": "tugas",
-        "startMs": 7040,
-        "endMs": 7340
-      },
-      {
-        "text": "akhirnya",
-        "startMs": 7340,
-        "endMs": 7820
-      },
-      {
-        "text": "semoga",
-        "startMs": 7820,
-        "endMs": 8460
-      },
-      {
-        "text": "lancar",
-        "startMs": 8460,
-        "endMs": 8920
-      },
-      {
-        "text": "ya",
-        "startMs": 8920,
-        "endMs": 9120
-      },
-      {
-        "text": "ada",
-        "startMs": 9120,
-        "endMs": 9800
-      },
-      {
-        "text": "juga",
-        "startMs": 9800,
-        "endMs": 10080
-      },
-      {
-        "text": "nih",
-        "startMs": 10080,
-        "endMs": 10260
-      },
-      {
-        "text": "yang",
-        "startMs": 10260,
-        "endMs": 10480
-      },
-      {
-        "text": "bilang",
-        "startMs": 10480,
-        "endMs": 10880
-      },
-      {
-        "text": "kalau",
-        "startMs": 10880,
-        "endMs": 11160
-      },
-      {
         "text": "pas",
-        "startMs": 11160,
-        "endMs": 11400
+        "startMs": 80,
+        "endMs": 240
       },
       {
         "text": "sidang",
-        "startMs": 11400,
-        "endMs": 11700
+        "startMs": 320,
+        "endMs": 720
       },
       {
         "text": "ditanyain",
-        "startMs": 11700,
-        "endMs": 12160
+        "startMs": 800,
+        "endMs": 1280
       },
       {
         "text": "detail",
-        "startMs": 12160,
-        "endMs": 12460
+        "startMs": 1440,
+        "endMs": 1600
       },
       {
         "text": "banget",
-        "startMs": 12460,
-        "endMs": 12940
+        "startMs": 1680,
+        "endMs": 2400
       },
       {
         "text": "untungnya",
-        "startMs": 12940,
-        "endMs": 13840
+        "startMs": 2640,
+        "endMs": 3200
       },
       {
         "text": "bisa",
-        "startMs": 13840,
-        "endMs": 14080
+        "startMs": 3240,
+        "endMs": 3440
       },
       {
         "text": "jawab",
-        "startMs": 14080,
-        "endMs": 14580
+        "startMs": 3600,
+        "endMs": 4000
       },
       {
         "text": "dan",
-        "startMs": 14580,
-        "endMs": 14820
+        "startMs": 4080,
+        "endMs": 4160
       },
       {
         "text": "meyakinkan",
-        "startMs": 14820,
-        "endMs": 15540
+        "startMs": 4213,
+        "endMs": 5280
+      }
+    ]
+  },
+  "02.mp3": {
+    "hash": "afbafa2f2a3a91ac6f381b2ef2509936ae326e38fd915c7e145f3cc831852788",
+    "words": [
+      {
+        "text": "begini",
+        "startMs": 80,
+        "endMs": 480
       },
       {
-        "text": "sekarang",
-        "startMs": 15540,
-        "endMs": 16240
+        "text": "nih",
+        "startMs": 560,
+        "endMs": 800
       },
       {
-        "text": "tinggal",
-        "startMs": 16240,
-        "endMs": 16660
+        "text": "testimoni",
+        "startMs": 1040,
+        "endMs": 1520
       },
       {
-        "text": "nunggu",
-        "startMs": 16660,
-        "endMs": 16920
+        "text": "dari",
+        "startMs": 1600,
+        "endMs": 1760
       },
       {
-        "text": "wisuda",
-        "startMs": 16920,
-        "endMs": 17400
-      },
-      {
-        "text": "arigato",
-        "startMs": 17400,
-        "endMs": 18740
-      },
-      {
-        "text": "gozaimasu",
-        "startMs": 18740,
-        "endMs": 19340
-      },
-      {
-        "text": "katanya",
-        "startMs": 19340,
-        "endMs": 19940
-      },
-      {
-        "text": "project",
-        "startMs": 19940,
-        "endMs": 20640
+        "text": "client",
+        "startMs": 1960,
+        "endMs": 2160
       },
       {
         "text": "yang",
-        "startMs": 20640,
-        "endMs": 20760
-      },
-      {
-        "text": "kita",
-        "startMs": 20760,
-        "endMs": 20960
-      },
-      {
-        "text": "kerjain",
-        "startMs": 20960,
-        "endMs": 21400
-      },
-      {
-        "text": "juga",
-        "startMs": 21400,
-        "endMs": 21600
+        "startMs": 2240,
+        "endMs": 2320
       },
       {
         "text": "udah",
-        "startMs": 21600,
-        "endMs": 21800
-      },
-      {
-        "text": "banyak",
-        "startMs": 21800,
-        "endMs": 22200
-      },
-      {
-        "text": "loh",
-        "startMs": 22200,
-        "endMs": 22420
-      },
-      {
-        "text": "ada",
-        "startMs": 22420,
-        "endMs": 23020
-      },
-      {
-        "text": "web",
-        "startMs": 23020,
-        "endMs": 23520
-      },
-      {
-        "text": "mobile",
-        "startMs": 23520,
-        "endMs": 24280
-      },
-      {
-        "text": "aplikasi",
-        "startMs": 24280,
-        "endMs": 25180
-      },
-      {
-        "text": "iot",
-        "startMs": 25180,
-        "endMs": 25840
-      },
-      {
-        "text": "dan",
-        "startMs": 25840,
-        "endMs": 26220
-      },
-      {
-        "text": "masih",
-        "startMs": 26220,
-        "endMs": 26680
-      },
-      {
-        "text": "banyak",
-        "startMs": 26680,
-        "endMs": 26980
-      },
-      {
-        "text": "lagi",
-        "startMs": 26980,
-        "endMs": 27360
-      },
-      {
-        "text": "mau",
-        "startMs": 27360,
-        "endMs": 27860
-      },
-      {
-        "text": "tugas",
-        "startMs": 27860,
-        "endMs": 28160
-      },
-      {
-        "text": "akhirmu",
-        "startMs": 28160,
-        "endMs": 28520
-      },
-      {
-        "text": "kelar",
-        "startMs": 28520,
-        "endMs": 28740
-      },
-      {
-        "text": "kayak",
-        "startMs": 28740,
-        "endMs": 28920
-      },
-      {
-        "text": "mereka",
-        "startMs": 28920,
-        "endMs": 29300
-      },
-      {
-        "text": "langsung",
-        "startMs": 29300,
-        "endMs": 30120
-      },
-      {
-        "text": "klik",
-        "startMs": 30120,
-        "endMs": 30360
-      },
-      {
-        "text": "link",
-        "startMs": 30360,
-        "endMs": 30500
-      },
-      {
-        "text": "dibawah",
-        "startMs": 30500,
-        "endMs": 30920
-      },
-      {
-        "text": "ini",
-        "startMs": 30920,
-        "endMs": 31140
-      },
-      {
-        "text": "buat",
-        "startMs": 31140,
-        "endMs": 31460
+        "startMs": 2400,
+        "endMs": 2560
       },
       {
         "text": "konsultasi",
-        "startMs": 31460,
-        "endMs": 31980
+        "startMs": 2613,
+        "endMs": 3200
       },
       {
-        "text": "gratis",
-        "startMs": 31980,
-        "endMs": 32420
+        "text": "di",
+        "startMs": 3240,
+        "endMs": 3280
+      },
+      {
+        "text": "jokoding",
+        "startMs": 3360,
+        "endMs": 4400
+      }
+    ]
+  },
+  "03.mp3": {
+    "hash": "4e5ee1ab26afc596a1695c366467bdea7e8ec2e2f2cc0318bb9bdfc8f4e713fe",
+    "words": [
+      {
+        "text": "katanya",
+        "startMs": 80,
+        "endMs": 960
+      },
+      {
+        "text": "besok",
+        "startMs": 1120,
+        "endMs": 1360
+      },
+      {
+        "text": "aku",
+        "startMs": 1440,
+        "endMs": 1600
+      },
+      {
+        "text": "sidang",
+        "startMs": 1760,
+        "endMs": 2080
+      },
+      {
+        "text": "kak",
+        "startMs": 2133,
+        "endMs": 2560
+      },
+      {
+        "text": "makasih",
+        "startMs": 2680,
+        "endMs": 3040
+      },
+      {
+        "text": "udah",
+        "startMs": 3120,
+        "endMs": 3240
+      },
+      {
+        "text": "dibimbing",
+        "startMs": 3280,
+        "endMs": 3600
+      },
+      {
+        "text": "sampai",
+        "startMs": 3680,
+        "endMs": 3840
+      },
+      {
+        "text": "paham",
+        "startMs": 3920,
+        "endMs": 4480
+      },
+      {
+        "text": "semoga",
+        "startMs": 4720,
+        "endMs": 5040
+      },
+      {
+        "text": "lancar",
+        "startMs": 5080,
+        "endMs": 5520
       },
       {
         "text": "ya",
-        "startMs": 32420,
-        "endMs": 32560
+        "startMs": 5600,
+        "endMs": 6320
+      }
+    ]
+  },
+  "04.mp3": {
+    "hash": "bfa7889b36fd6b18152e1952cea8e3758aacc025dababde8ce9f321bfb3c16e3",
+    "words": [
+      {
+        "text": "sekarang",
+        "startMs": 80,
+        "endMs": 720
+      },
+      {
+        "text": "tinggal",
+        "startMs": 800,
+        "endMs": 1040
+      },
+      {
+        "text": "nunggu",
+        "startMs": 1120,
+        "endMs": 1280
+      },
+      {
+        "text": "wisuda",
+        "startMs": 1400,
+        "endMs": 2120
+      },
+      {
+        "text": "arigatoo",
+        "startMs": 3200,
+        "endMs": 3680
+      },
+      {
+        "text": "gozaimas",
+        "startMs": 3760,
+        "endMs": 4400
+      },
+      {
+        "text": "katanya",
+        "startMs": 4560,
+        "endMs": 5440
+      }
+    ]
+  },
+  "05.mp3": {
+    "hash": "51bfc2bd84b6e8b0c79fe7b276c464ddd38ab0ef5405d49b9e8a15a7a0d160e0",
+    "words": [
+      {
+        "text": "project",
+        "startMs": 343,
+        "endMs": 400
+      },
+      {
+        "text": "yang",
+        "startMs": 440,
+        "endMs": 480
+      },
+      {
+        "text": "kita",
+        "startMs": 560,
+        "endMs": 720
+      },
+      {
+        "text": "dampingi",
+        "startMs": 760,
+        "endMs": 1200
+      },
+      {
+        "text": "juga",
+        "startMs": 1280,
+        "endMs": 1440
+      },
+      {
+        "text": "udah",
+        "startMs": 1520,
+        "endMs": 1760
+      },
+      {
+        "text": "banyak",
+        "startMs": 1920,
+        "endMs": 2240
+      },
+      {
+        "text": "loh",
+        "startMs": 2360,
+        "endMs": 2800
+      },
+      {
+        "text": "ada",
+        "startMs": 2880,
+        "endMs": 3120
+      },
+      {
+        "text": "web",
+        "startMs": 3200,
+        "endMs": 3760
+      },
+      {
+        "text": "mobile",
+        "startMs": 3840,
+        "endMs": 4560
+      },
+      {
+        "text": "aplikasi",
+        "startMs": 4640,
+        "endMs": 5520
+      },
+      {
+        "text": "iot",
+        "startMs": 5600,
+        "endMs": 6320
+      },
+      {
+        "text": "dan",
+        "startMs": 6400,
+        "endMs": 6480
+      },
+      {
+        "text": "masih",
+        "startMs": 6560,
+        "endMs": 6800
+      },
+      {
+        "text": "banyak",
+        "startMs": 6880,
+        "endMs": 7280
+      },
+      {
+        "text": "lagi",
+        "startMs": 7440,
+        "endMs": 8000
+      }
+    ]
+  },
+  "06.mp3": {
+    "hash": "b1ae1e4180c75b80fe694e50e1c12404be6d398ca00d62127fd984aa8fb5eae4",
+    "words": [
+      {
+        "text": "mau",
+        "startMs": 80,
+        "endMs": 240
+      },
+      {
+        "text": "project",
+        "startMs": 320,
+        "endMs": 640
+      },
+      {
+        "text": "tugas",
+        "startMs": 720,
+        "endMs": 880
+      },
+      {
+        "text": "akhirmu",
+        "startMs": 960,
+        "endMs": 1360
+      },
+      {
+        "text": "dibimbing",
+        "startMs": 1400,
+        "endMs": 1760
+      },
+      {
+        "text": "kayak",
+        "startMs": 1840,
+        "endMs": 2000
+      },
+      {
+        "text": "mereka",
+        "startMs": 2160,
+        "endMs": 2760
+      },
+      {
+        "text": "langsung",
+        "startMs": 2960,
+        "endMs": 3280
+      },
+      {
+        "text": "cek",
+        "startMs": 3360,
+        "endMs": 3520
+      },
+      {
+        "text": "profil",
+        "startMs": 3680,
+        "endMs": 3840
+      },
+      {
+        "text": "jokoding",
+        "startMs": 3880,
+        "endMs": 4560
+      },
+      {
+        "text": "terus",
+        "startMs": 4640,
+        "endMs": 4880
+      },
+      {
+        "text": "follow",
+        "startMs": 4960,
+        "endMs": 5360
+      },
+      {
+        "text": "buat",
+        "startMs": 5480,
+        "endMs": 5600
+      },
+      {
+        "text": "lihat",
+        "startMs": 5640,
+        "endMs": 5840
+      },
+      {
+        "text": "project",
+        "startMs": 6000,
+        "endMs": 6160
+      },
+      {
+        "text": "lainnya",
+        "startMs": 6280,
+        "endMs": 6560
+      },
+      {
+        "text": "ya",
+        "startMs": 6640,
+        "endMs": 7120
       }
     ]
   }
