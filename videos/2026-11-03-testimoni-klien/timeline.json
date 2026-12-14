@@ -18,7 +18,7 @@
       {
         "lineId": "02",
         "src": "videos/2026-11-03-testimoni-klien/vo/02.mp3",
-        "startMs": 5936
+        "startMs": 4891
       },
       {
         "lineId": "03",
@@ -46,78 +46,78 @@
     {
       "id": "01",
       "speaker": "joks",
-      "tag": "curious",
+      "tag": "excited",
       "startMs": 0,
-      "durMs": 5936,
+      "durMs": 4891,
       "words": [
         {
-          "text": "Pas",
+          "text": "Begini",
           "startMs": 80,
-          "endMs": 240,
+          "endMs": 480,
           "keyword": false,
           "inserted": false
         },
         {
-          "text": "sidang",
-          "startMs": 320,
-          "endMs": 720,
+          "text": "nih",
+          "startMs": 560,
+          "endMs": 800,
           "keyword": false,
           "inserted": false
         },
         {
-          "text": "ditanyain",
-          "startMs": 800,
-          "endMs": 1280,
-          "keyword": false,
-          "inserted": false
-        },
-        {
-          "text": "detail",
-          "startMs": 1440,
-          "endMs": 1600,
+          "text": "testimoni",
+          "startMs": 1040,
+          "endMs": 1520,
           "keyword": true,
           "inserted": false
         },
         {
-          "text": "banget,",
-          "startMs": 1680,
-          "endMs": 2400,
+          "text": "dari",
+          "startMs": 1600,
+          "endMs": 1760,
           "keyword": false,
           "inserted": false
         },
         {
-          "text": "untungnya",
-          "startMs": 2640,
+          "text": "client",
+          "startMs": 1960,
+          "endMs": 2160,
+          "keyword": false,
+          "inserted": false
+        },
+        {
+          "text": "yang",
+          "startMs": 2240,
+          "endMs": 2320,
+          "keyword": false,
+          "inserted": false
+        },
+        {
+          "text": "udah",
+          "startMs": 2400,
+          "endMs": 2560,
+          "keyword": false,
+          "inserted": false
+        },
+        {
+          "text": "konsultasi",
+          "startMs": 2613,
           "endMs": 3200,
           "keyword": false,
           "inserted": false
         },
         {
-          "text": "bisa",
+          "text": "di",
           "startMs": 3240,
-          "endMs": 3440,
+          "endMs": 3280,
           "keyword": false,
           "inserted": false
         },
         {
-          "text": "jawab",
-          "startMs": 3600,
-          "endMs": 4000,
+          "text": "jokoding.",
+          "startMs": 3360,
+          "endMs": 4400,
           "keyword": false,
-          "inserted": false
-        },
-        {
-          "text": "dan",
-          "startMs": 4080,
-          "endMs": 4160,
-          "keyword": false,
-          "inserted": false
-        },
-        {
-          "text": "meyakinkan.",
-          "startMs": 4213,
-          "endMs": 5280,
-          "keyword": true,
           "inserted": false
         }
       ],
@@ -126,78 +126,78 @@
     {
       "id": "02",
       "speaker": "joks",
-      "tag": "excited",
-      "startMs": 5936,
-      "durMs": 4891,
+      "tag": "curious",
+      "startMs": 4891,
+      "durMs": 5936,
       "words": [
         {
-          "text": "Begini",
-          "startMs": 6016,
-          "endMs": 6416,
+          "text": "Pas",
+          "startMs": 4971,
+          "endMs": 5131,
           "keyword": false,
           "inserted": false
         },
         {
-          "text": "nih",
-          "startMs": 6496,
-          "endMs": 6736,
+          "text": "sidang",
+          "startMs": 5211,
+          "endMs": 5611,
           "keyword": false,
           "inserted": false
         },
         {
-          "text": "testimoni",
-          "startMs": 6976,
-          "endMs": 7456,
+          "text": "ditanyain",
+          "startMs": 5691,
+          "endMs": 6171,
+          "keyword": false,
+          "inserted": false
+        },
+        {
+          "text": "detail",
+          "startMs": 6331,
+          "endMs": 6491,
           "keyword": true,
           "inserted": false
         },
         {
-          "text": "dari",
-          "startMs": 7536,
-          "endMs": 7696,
+          "text": "banget,",
+          "startMs": 6571,
+          "endMs": 7291,
           "keyword": false,
           "inserted": false
         },
         {
-          "text": "client",
-          "startMs": 7896,
-          "endMs": 8096,
+          "text": "untungnya",
+          "startMs": 7531,
+          "endMs": 8091,
           "keyword": false,
           "inserted": false
         },
         {
-          "text": "yang",
-          "startMs": 8176,
-          "endMs": 8256,
+          "text": "bisa",
+          "startMs": 8131,
+          "endMs": 8331,
           "keyword": false,
           "inserted": false
         },
         {
-          "text": "udah",
-          "startMs": 8336,
-          "endMs": 8496,
+          "text": "jawab",
+          "startMs": 8491,
+          "endMs": 8891,
           "keyword": false,
           "inserted": false
         },
         {
-          "text": "konsultasi",
-          "startMs": 8549,
-          "endMs": 9136,
+          "text": "dan",
+          "startMs": 8971,
+          "endMs": 9051,
           "keyword": false,
           "inserted": false
         },
         {
-          "text": "di",
-          "startMs": 9176,
-          "endMs": 9216,
-          "keyword": false,
-          "inserted": false
-        },
-        {
-          "text": "jokoding.",
-          "startMs": 9296,
-          "endMs": 10336,
-          "keyword": false,
+          "text": "meyakinkan.",
+          "startMs": 9104,
+          "endMs": 10171,
+          "keyword": true,
           "inserted": false
         }
       ],

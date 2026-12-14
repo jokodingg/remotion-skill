@@ -1,60 +1,5 @@
 {
   "01.mp3": {
-    "hash": "74215e7ed96545e5ca814acca8b37d7b1d5509a3f1e44aab1568a96ff969a6cc",
-    "words": [
-      {
-        "text": "pas",
-        "startMs": 80,
-        "endMs": 240
-      },
-      {
-        "text": "sidang",
-        "startMs": 320,
-        "endMs": 720
-      },
-      {
-        "text": "ditanyain",
-        "startMs": 800,
-        "endMs": 1280
-      },
-      {
-        "text": "detail",
-        "startMs": 1440,
-        "endMs": 1600
-      },
-      {
-        "text": "banget",
-        "startMs": 1680,
-        "endMs": 2400
-      },
-      {
-        "text": "untungnya",
-        "startMs": 2640,
-        "endMs": 3200
-      },
-      {
-        "text": "bisa",
-        "startMs": 3240,
-        "endMs": 3440
-      },
-      {
-        "text": "jawab",
-        "startMs": 3600,
-        "endMs": 4000
-      },
-      {
-        "text": "dan",
-        "startMs": 4080,
-        "endMs": 4160
-      },
-      {
-        "text": "meyakinkan",
-        "startMs": 4213,
-        "endMs": 5280
-      }
-    ]
-  },
-  "02.mp3": {
     "hash": "afbafa2f2a3a91ac6f381b2ef2509936ae326e38fd915c7e145f3cc831852788",
     "words": [
       {
@@ -106,6 +51,61 @@
         "text": "jokoding",
         "startMs": 3360,
         "endMs": 4400
+      }
+    ]
+  },
+  "02.mp3": {
+    "hash": "74215e7ed96545e5ca814acca8b37d7b1d5509a3f1e44aab1568a96ff969a6cc",
+    "words": [
+      {
+        "text": "pas",
+        "startMs": 80,
+        "endMs": 240
+      },
+      {
+        "text": "sidang",
+        "startMs": 320,
+        "endMs": 720
+      },
+      {
+        "text": "ditanyain",
+        "startMs": 800,
+        "endMs": 1280
+      },
+      {
+        "text": "detail",
+        "startMs": 1440,
+        "endMs": 1600
+      },
+      {
+        "text": "banget",
+        "startMs": 1680,
+        "endMs": 2400
+      },
+      {
+        "text": "untungnya",
+        "startMs": 2640,
+        "endMs": 3200
+      },
+      {
+        "text": "bisa",
+        "startMs": 3240,
+        "endMs": 3440
+      },
+      {
+        "text": "jawab",
+        "startMs": 3600,
+        "endMs": 4000
+      },
+      {
+        "text": "dan",
+        "startMs": 4080,
+        "endMs": 4160
+      },
+      {
+        "text": "meyakinkan",
+        "startMs": 4213,
+        "endMs": 5280
       }
     ]
   },

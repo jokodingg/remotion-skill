@@ -387,21 +387,20 @@ const JoksHost: React.FC = () => {
   const mobile = useAtWord("05", "mobile,");
   const aplikasi = useAtWord("05", "aplikasi,");
   const iot = useAtWord("05", "IoT,");
-  const l3 = useLineFrames("01").start;
-  const detail = useAtWord("01", "detail");
-  const meyakinkan = useAtWord("01", "meyakinkan.");
+  const l3 = useLineFrames("02").start;
+  const detail = useAtWord("02", "detail");
+  const meyakinkan = useAtWord("02", "meyakinkan.");
   const l4 = useLineFrames("04").start;
   const arigatoo = useAtWord("04", "Arigatoo");
   const l5 = useLineFrames("05").start;
   const l6 = useLineFrames("06").start;
   const profil = useAtWord("06", "profil");
 
-  const l1 = useLineFrames("02").start;
   const schedule: [number, JoksExpression][] = [
+    [0, "halo"],
     [l3, "bingung"],
     [detail, "kaget"],
     [meyakinkan, "jempol"],
-    [l1, "halo"],
     [l2, "nunjuk"],
     [l4, "senang"],
     [l5, "nunjuk"],
@@ -438,9 +437,9 @@ const JoksHost: React.FC = () => {
       : base;
 
   const talk =
-    useTalk("02") +
-    useTalk("03") +
     useTalk("01") +
+    useTalk("03") +
+    useTalk("02") +
     useTalk("04") +
     useTalk("05") +
     useTalk("06");
@@ -497,17 +496,17 @@ const ProjectCard: React.FC<{ label: string; children: React.ReactNode }> = ({
 
 const SWIPE = { cx: 540, y: TOP + 20, w: 560, h: 620, gap: 620 } as const;
 
-/** 02 — "Begini nih testimoni…": cover + project swipe (one card per beat, neighbours peeking). */
+/** 01 — "Begini nih testimoni…": cover + project swipe (one card per beat, neighbours peeking). */
 const L01: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const { palette: C } = useBrand();
   const swipes = [
-    useAtWord("02", "testimoni"),
-    useAtWord("02", "client"),
-    useAtWord("02", "konsultasi"),
+    useAtWord("01", "testimoni"),
+    useAtWord("01", "client"),
+    useAtWord("01", "konsultasi"),
   ];
-  const jokoding = useAtWord("02", "jokoding.");
+  const jokoding = useAtWord("01", "jokoding.");
   const sp = (at: number) =>
     frame < at
       ? 0
@@ -746,16 +745,16 @@ const StepStrip: React.FC<{ steps: { at: number; text: string }[] }> = ({
   );
 };
 
-/** 01 — hook, client 2 ("ditanyain bget… bisa jawab") + smart trash bin in action (scan → AI → dipilah). */
+/** 02 — client 2 ("ditanyain bget… bisa jawab") + smart trash bin in action (scan → AI → dipilah). */
 const L03: React.FC = () => {
   const frame = useCurrentFrame();
-  const { start, end } = useLineFrames("01");
-  const bilang = useAtWord("01", "Pas");
-  const ditanyain = useAtWord("01", "ditanyain");
-  const detail = useAtWord("01", "detail");
-  const jawab = useAtWord("01", "jawab");
-  const meyakinkan = useAtWord("01", "meyakinkan.");
-  const untungnya = useAtWord("01", "untungnya");
+  const { start, end } = useLineFrames("02");
+  const bilang = useAtWord("02", "Pas");
+  const ditanyain = useAtWord("02", "ditanyain");
+  const detail = useAtWord("02", "detail");
+  const jawab = useAtWord("02", "jawab");
+  const meyakinkan = useAtWord("02", "meyakinkan.");
+  const untungnya = useAtWord("02", "untungnya");
   const bump = kick(frame, meyakinkan, 24);
   const VID = { x: 330, y: TOP + 290, w: 420, h: 490 };
   return (
@@ -1144,10 +1143,10 @@ export const Scenes: React.FC = () => (
   <AbsoluteFill>
     <CarouselBackdrop />
     <LineTransition lineId="01" kind="cut">
-      <L03 />
-    </LineTransition>
-    <LineTransition lineId="02" kind="whip">
       <L01 />
+    </LineTransition>
+    <LineTransition lineId="02" kind="scale">
+      <L03 />
     </LineTransition>
     <LineTransition lineId="03" kind="whip">
       <L02 />

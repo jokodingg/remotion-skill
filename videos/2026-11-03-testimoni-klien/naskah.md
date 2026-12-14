@@ -2,9 +2,9 @@
 
 <!-- tempel bagian di bawah ini ke ElevenLabs -->
 
-[curious] Pas sidang ditanyain detail banget, [excited] untungnya bisa jawab dan meyakinkan.
-
 [excited] Begini nih testimoni dari client yang udah konsultasi di jokoding.
+
+[curious] Pas sidang ditanyain detail banget, [excited] untungnya bisa jawab dan meyakinkan.
 
 [casual] Katanya, besok aku sidang kak, makasih udah dibimbing sampai paham. [warmly] Semoga lancar ya!
 

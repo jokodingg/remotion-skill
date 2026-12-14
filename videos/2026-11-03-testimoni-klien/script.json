@@ -13,6 +13,16 @@
     {
       "id": "01",
       "speaker": "joks",
+      "tag": "excited",
+      "spoken": "Begini nih testimoni dari client yang udah konsultasi di jokoding.",
+      "keywords": [
+        "testimoni"
+      ],
+      "visual": "Gaya referensi igexport: Joks besar kanan bawah (terpotong tepi), Ekspresi halo melambai. Caption Kata sebagai judul kiri atas. Kartu-kartu chat bertumpuk masuk di tengah. Latar Mint Cream."
+    },
+    {
+      "id": "02",
+      "speaker": "joks",
       "tag": "curious",
       "spoken": "Pas sidang ditanyain detail banget, [excited] untungnya bisa jawab dan meyakinkan.",
       "keywords": [
@@ -20,16 +30,6 @@
         "meyakinkan"
       ],
       "visual": "Kartu SS 2 ('ditanyain bget... untungnyaa aku bisa jawab') di atas, kalimat kunci disorot Glow; footage smart-trashbin.mp4 (scan brokoli lalu flap) + foto ESP32 IMG_4893. Joks kaget saat 'detail', lalu jempol saat 'meyakinkan'."
-    },
-    {
-      "id": "02",
-      "speaker": "joks",
-      "tag": "excited",
-      "spoken": "Begini nih testimoni dari client yang udah konsultasi di jokoding.",
-      "keywords": [
-        "testimoni"
-      ],
-      "visual": "Gaya referensi igexport: Joks besar kanan bawah (terpotong tepi), Ekspresi halo melambai. Caption Kata sebagai judul kiri atas. Kartu-kartu chat bertumpuk masuk di tengah. Latar Mint Cream."
     },
     {
       "id": "03",
