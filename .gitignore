@@ -11,8 +11,6 @@ public/brand/
 public/videos/
 public/library/**/*.mp3
 public/library/**/*.wav
-videos/*/vo/
 videos/*/music.*
 test/fixtures/.cache/
 __pycache__/
-videos/*/assets/
